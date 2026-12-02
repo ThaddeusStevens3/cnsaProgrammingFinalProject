@@ -31,14 +31,8 @@
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label lblTitlePatient;
             this.pnlHome = new System.Windows.Forms.Panel();
-            this.btnHomePatient = new System.Windows.Forms.Button();
-            this.btnEditPatient = new System.Windows.Forms.Button();
-            this.btnAddPatient = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.xYZINCDataSet = new DoctorXYZ.XYZINCDataSet();
-            this.pATIENTBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.pATIENTTableAdapter = new DoctorXYZ.XYZINCDataSetTableAdapters.PATIENTTableAdapter();
-            this.PATIENT_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pATIENTIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pATIENTFIRSTNAMEDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pATIENTLASTNAMEDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pATIENTMIDDLENAMEDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -54,9 +48,24 @@
             this.pATIENTSTATEDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pATIENTSTREETDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pATIENTZIPDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pATIENTBindingSource2 = new System.Windows.Forms.BindingSource(this.components);
+            this.finalDatabaseV1DataSet = new DoctorXYZ.FinalDatabaseV1DataSet();
+            this.btnHomePatient = new System.Windows.Forms.Button();
+            this.btnEditPatient = new System.Windows.Forms.Button();
+            this.btnAddPatient = new System.Windows.Forms.Button();
+            this.pATIENTBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.xYZINCDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.xYZINCDataSet = new DoctorXYZ.XYZINCDataSet();
+            this.pATIENTBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.pATIENTTableAdapter = new DoctorXYZ.XYZINCDataSetTableAdapters.PATIENTTableAdapter();
+            this.pATIENTTableAdapter1 = new DoctorXYZ.FinalDatabaseV1DataSetTableAdapters.PATIENTTableAdapter();
             lblTitlePatient = new System.Windows.Forms.Label();
             this.pnlHome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.finalDatabaseV1DataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSetBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource)).BeginInit();
             this.SuspendLayout();
@@ -85,39 +94,12 @@
             this.pnlHome.Size = new System.Drawing.Size(776, 426);
             this.pnlHome.TabIndex = 2;
             // 
-            // btnHomePatient
-            // 
-            this.btnHomePatient.Location = new System.Drawing.Point(681, 257);
-            this.btnHomePatient.Name = "btnHomePatient";
-            this.btnHomePatient.Size = new System.Drawing.Size(75, 23);
-            this.btnHomePatient.TabIndex = 12;
-            this.btnHomePatient.Text = "Home";
-            this.btnHomePatient.UseVisualStyleBackColor = true;
-            // 
-            // btnEditPatient
-            // 
-            this.btnEditPatient.Location = new System.Drawing.Point(681, 101);
-            this.btnEditPatient.Name = "btnEditPatient";
-            this.btnEditPatient.Size = new System.Drawing.Size(75, 49);
-            this.btnEditPatient.TabIndex = 11;
-            this.btnEditPatient.Text = "Edit Patient";
-            this.btnEditPatient.UseVisualStyleBackColor = true;
-            // 
-            // btnAddPatient
-            // 
-            this.btnAddPatient.Location = new System.Drawing.Point(681, 46);
-            this.btnAddPatient.Name = "btnAddPatient";
-            this.btnAddPatient.Size = new System.Drawing.Size(75, 49);
-            this.btnAddPatient.TabIndex = 10;
-            this.btnAddPatient.Text = "Add Patient";
-            this.btnAddPatient.UseVisualStyleBackColor = true;
-            // 
             // dataGridView1
             // 
             this.dataGridView1.AutoGenerateColumns = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.PATIENT_ID,
+            this.pATIENTIDDataGridViewTextBoxColumn,
             this.pATIENTFIRSTNAMEDataGridViewTextBoxColumn,
             this.pATIENTLASTNAMEDataGridViewTextBoxColumn,
             this.pATIENTMIDDLENAMEDataGridViewTextBoxColumn,
@@ -133,32 +115,18 @@
             this.pATIENTSTATEDataGridViewTextBoxColumn,
             this.pATIENTSTREETDataGridViewTextBoxColumn,
             this.pATIENTZIPDataGridViewTextBoxColumn});
-            this.dataGridView1.DataSource = this.pATIENTBindingSource;
+            this.dataGridView1.DataSource = this.pATIENTBindingSource2;
             this.dataGridView1.Location = new System.Drawing.Point(34, 61);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(625, 219);
+            this.dataGridView1.Size = new System.Drawing.Size(625, 291);
             this.dataGridView1.TabIndex = 13;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // xYZINCDataSet
+            // pATIENTIDDataGridViewTextBoxColumn
             // 
-            this.xYZINCDataSet.DataSetName = "XYZINCDataSet";
-            this.xYZINCDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // pATIENTBindingSource
-            // 
-            this.pATIENTBindingSource.DataMember = "PATIENT";
-            this.pATIENTBindingSource.DataSource = this.xYZINCDataSet;
-            // 
-            // pATIENTTableAdapter
-            // 
-            this.pATIENTTableAdapter.ClearBeforeFill = true;
-            // 
-            // PATIENT_ID
-            // 
-            this.PATIENT_ID.DataPropertyName = "PATIENT_ID";
-            this.PATIENT_ID.HeaderText = "PATIENT_ID";
-            this.PATIENT_ID.Name = "PATIENT_ID";
+            this.pATIENTIDDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_ID";
+            this.pATIENTIDDataGridViewTextBoxColumn.HeaderText = "PATIENT_ID";
+            this.pATIENTIDDataGridViewTextBoxColumn.Name = "pATIENTIDDataGridViewTextBoxColumn";
             // 
             // pATIENTFIRSTNAMEDataGridViewTextBoxColumn
             // 
@@ -250,6 +218,73 @@
             this.pATIENTZIPDataGridViewTextBoxColumn.HeaderText = "PATIENT_ZIP";
             this.pATIENTZIPDataGridViewTextBoxColumn.Name = "pATIENTZIPDataGridViewTextBoxColumn";
             // 
+            // pATIENTBindingSource2
+            // 
+            this.pATIENTBindingSource2.DataMember = "PATIENT";
+            this.pATIENTBindingSource2.DataSource = this.finalDatabaseV1DataSet;
+            // 
+            // finalDatabaseV1DataSet
+            // 
+            this.finalDatabaseV1DataSet.DataSetName = "FinalDatabaseV1DataSet";
+            this.finalDatabaseV1DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // btnHomePatient
+            // 
+            this.btnHomePatient.Location = new System.Drawing.Point(681, 257);
+            this.btnHomePatient.Name = "btnHomePatient";
+            this.btnHomePatient.Size = new System.Drawing.Size(75, 23);
+            this.btnHomePatient.TabIndex = 12;
+            this.btnHomePatient.Text = "Home";
+            this.btnHomePatient.UseVisualStyleBackColor = true;
+            this.btnHomePatient.Click += new System.EventHandler(this.btnHomePatient_Click);
+            // 
+            // btnEditPatient
+            // 
+            this.btnEditPatient.Location = new System.Drawing.Point(681, 101);
+            this.btnEditPatient.Name = "btnEditPatient";
+            this.btnEditPatient.Size = new System.Drawing.Size(75, 49);
+            this.btnEditPatient.TabIndex = 11;
+            this.btnEditPatient.Text = "Edit Patient";
+            this.btnEditPatient.UseVisualStyleBackColor = true;
+            // 
+            // btnAddPatient
+            // 
+            this.btnAddPatient.Location = new System.Drawing.Point(681, 46);
+            this.btnAddPatient.Name = "btnAddPatient";
+            this.btnAddPatient.Size = new System.Drawing.Size(75, 49);
+            this.btnAddPatient.TabIndex = 10;
+            this.btnAddPatient.Text = "Add Patient";
+            this.btnAddPatient.UseVisualStyleBackColor = true;
+            this.btnAddPatient.Click += new System.EventHandler(this.btnAddPatient_Click);
+            // 
+            // pATIENTBindingSource1
+            // 
+            this.pATIENTBindingSource1.DataMember = "PATIENT";
+            this.pATIENTBindingSource1.DataSource = this.xYZINCDataSetBindingSource;
+            // 
+            // xYZINCDataSetBindingSource
+            // 
+            this.xYZINCDataSetBindingSource.DataSource = this.xYZINCDataSet;
+            this.xYZINCDataSetBindingSource.Position = 0;
+            // 
+            // xYZINCDataSet
+            // 
+            this.xYZINCDataSet.DataSetName = "XYZINCDataSet";
+            this.xYZINCDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // pATIENTBindingSource
+            // 
+            this.pATIENTBindingSource.DataMember = "PATIENT";
+            this.pATIENTBindingSource.DataSource = this.xYZINCDataSet;
+            // 
+            // pATIENTTableAdapter
+            // 
+            this.pATIENTTableAdapter.ClearBeforeFill = true;
+            // 
+            // pATIENTTableAdapter1
+            // 
+            this.pATIENTTableAdapter1.ClearBeforeFill = true;
+            // 
             // frmPatients
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -262,6 +297,10 @@
             this.pnlHome.ResumeLayout(false);
             this.pnlHome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.finalDatabaseV1DataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSetBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource)).EndInit();
             this.ResumeLayout(false);
@@ -278,7 +317,12 @@
         private XYZINCDataSet xYZINCDataSet;
         private System.Windows.Forms.BindingSource pATIENTBindingSource;
         private XYZINCDataSetTableAdapters.PATIENTTableAdapter pATIENTTableAdapter;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PATIENT_ID;
+        private System.Windows.Forms.BindingSource pATIENTBindingSource1;
+        private System.Windows.Forms.BindingSource xYZINCDataSetBindingSource;
+        private FinalDatabaseV1DataSet finalDatabaseV1DataSet;
+        private System.Windows.Forms.BindingSource pATIENTBindingSource2;
+        private FinalDatabaseV1DataSetTableAdapters.PATIENTTableAdapter pATIENTTableAdapter1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTIDDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTFIRSTNAMEDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTLASTNAMEDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTMIDDLENAMEDataGridViewTextBoxColumn;

@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,6 +47,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FinalDatabaseV1DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FinalDatabaseV1DataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddPatient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddPatient.Designer.cs">
+      <DependentUpon>frmAddPatient.cs</DependentUpon>
+    </Compile>
     <Compile Include="settingsPage.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -83,6 +95,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>XYZINCDataSet.xsd</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="frmAddPatient.resx">
+      <DependentUpon>frmAddPatient.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="homePage.resx">
       <DependentUpon>homePage.cs</DependentUpon>
     </EmbeddedResource>
@@ -107,6 +122,17 @@
     <EmbeddedResource Include="settingsPage.resx">
       <DependentUpon>settingsPage.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="FinalDatabaseV1DataSet.xsc">
+      <DependentUpon>FinalDatabaseV1DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="FinalDatabaseV1DataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FinalDatabaseV1DataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FinalDatabaseV1DataSet.xss">
+      <DependentUpon>FinalDatabaseV1DataSet.xsd</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

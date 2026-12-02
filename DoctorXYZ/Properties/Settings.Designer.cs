@@ -26,7 +26,7 @@ namespace DoctorXYZ.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=Lapis;Initial Catalog=XYZINC;Integrated Security=True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=Lapis;Initial Catalog=FinalDatabaseV1;Integrated Security=True")]
         public string XYZINCConnectionString {
             get {
                 return ((string)(this["XYZINCConnectionString"]));

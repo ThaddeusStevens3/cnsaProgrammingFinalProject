@@ -139,7 +139,7 @@
             // mnuFileExit
             // 
             this.mnuFileExit.Name = "mnuFileExit";
-            this.mnuFileExit.Size = new System.Drawing.Size(180, 22);
+            this.mnuFileExit.Size = new System.Drawing.Size(92, 22);
             this.mnuFileExit.Text = "&Exit";
             this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
             // 
@@ -148,12 +148,12 @@
             this.mnuContext.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuContextExit});
             this.mnuContext.Name = "mnuContext";
-            this.mnuContext.Size = new System.Drawing.Size(94, 26);
+            this.mnuContext.Size = new System.Drawing.Size(93, 26);
             // 
             // mnuContextExit
             // 
             this.mnuContextExit.Name = "mnuContextExit";
-            this.mnuContextExit.Size = new System.Drawing.Size(93, 22);
+            this.mnuContextExit.Size = new System.Drawing.Size(92, 22);
             this.mnuContextExit.Text = "Exit";
             this.mnuContextExit.Click += new System.EventHandler(this.mnuContextExit_Click);
             // 
