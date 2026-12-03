@@ -16,5 +16,19 @@ namespace DoctorXYZ
         {
             InitializeComponent();
         }
+
+        private void frmRefills_Load(object sender, EventArgs e)
+        {
+            // TODO: This line of code loads data into the 'xYZINCDataSet12326.REFILLS' table. You can move, or remove it, as needed.
+            this.rEFILLSTableAdapter.Fill(this.xYZINCDataSet12326.REFILLS);
+
+
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            (new frmHome()).Show();
+            this.Hide();
+        }
     }
 }

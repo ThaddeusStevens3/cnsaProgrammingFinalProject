@@ -16,5 +16,18 @@ namespace DoctorXYZ
         {
             InitializeComponent();
         }
+
+        private void frmPrescriptions_Load(object sender, EventArgs e)
+        {
+            // TODO: This line of code loads data into the 'xYZINCDataSetFinalv2.PRESCRIPTION' table. You can move, or remove it, as needed.
+            this.pRESCRIPTIONTableAdapter.Fill(this.xYZINCDataSetFinalv2.PRESCRIPTION);
+
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            (new frmHome()).Show();
+            this.Hide();
+        }
     }
 }

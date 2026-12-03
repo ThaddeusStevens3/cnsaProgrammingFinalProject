@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PatientDataTier.cs" />
     <Compile Include="settingsPage.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,6 +84,21 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>XYZINCDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="XYZINCDataSet12326.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>XYZINCDataSet12326.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="XYZINCDataSetFinalv2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>XYZINCDataSetFinalv2.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="XYZINCFINALV3.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>XYZINCFINALV3.xsd</DependentUpon>
     </Compile>
     <EmbeddedResource Include="homePage.resx">
       <DependentUpon>homePage.cs</DependentUpon>
@@ -126,6 +143,39 @@
     </None>
     <None Include="XYZINCDataSet.xss">
       <DependentUpon>XYZINCDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCDataSet12326.xsc">
+      <DependentUpon>XYZINCDataSet12326.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCDataSet12326.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>XYZINCDataSet12326.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="XYZINCDataSet12326.xss">
+      <DependentUpon>XYZINCDataSet12326.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCDataSetFinalv2.xsc">
+      <DependentUpon>XYZINCDataSetFinalv2.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCDataSetFinalv2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>XYZINCDataSetFinalv2.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="XYZINCDataSetFinalv2.xss">
+      <DependentUpon>XYZINCDataSetFinalv2.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCFINALV3.xsc">
+      <DependentUpon>XYZINCFINALV3.xsd</DependentUpon>
+    </None>
+    <None Include="XYZINCFINALV3.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>XYZINCFINALV3.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="XYZINCFINALV3.xss">
+      <DependentUpon>XYZINCFINALV3.xsd</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>

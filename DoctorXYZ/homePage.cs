@@ -29,12 +29,25 @@ namespace DoctorXYZ
 
         private void btnToPatients_Click(object sender, EventArgs e)
         {
-            
+            (new frmPatients()).Show();
+            this.Hide();
         }
 
         private void mnuContextExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnToPrescriptions_Click(object sender, EventArgs e)
+        {
+            (new frmPrescriptions()).Show();
+            this.Hide();
+        }
+
+        private void btnRefills_Click(object sender, EventArgs e)
+        {
+            (new frmRefills()).Show();
+            this.Hide();
         }
     }
 }

@@ -30,7 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHome = new System.Windows.Forms.Panel();
-            this.btnSettings = new System.Windows.Forms.Button();
             this.btnRefills = new System.Windows.Forms.Button();
             this.btnToPrescriptions = new System.Windows.Forms.Button();
             this.btnToPatients = new System.Windows.Forms.Button();
@@ -48,7 +47,6 @@
             // pnlHome
             // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
-            this.pnlHome.Controls.Add(this.btnSettings);
             this.pnlHome.Controls.Add(this.btnRefills);
             this.pnlHome.Controls.Add(this.btnToPrescriptions);
             this.pnlHome.Controls.Add(this.btnToPatients);
@@ -58,17 +56,6 @@
             this.pnlHome.Name = "pnlHome";
             this.pnlHome.Size = new System.Drawing.Size(551, 320);
             this.pnlHome.TabIndex = 1;
-            // 
-            // btnSettings
-            // 
-            this.btnSettings.BackColor = System.Drawing.Color.Indigo;
-            this.btnSettings.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnSettings.Location = new System.Drawing.Point(451, 276);
-            this.btnSettings.Name = "btnSettings";
-            this.btnSettings.Size = new System.Drawing.Size(73, 31);
-            this.btnSettings.TabIndex = 4;
-            this.btnSettings.Text = "Settings";
-            this.btnSettings.UseVisualStyleBackColor = false;
             // 
             // btnRefills
             // 
@@ -80,6 +67,7 @@
             this.btnRefills.TabIndex = 3;
             this.btnRefills.Text = "Refills";
             this.btnRefills.UseVisualStyleBackColor = false;
+            this.btnRefills.Click += new System.EventHandler(this.btnRefills_Click);
             // 
             // btnToPrescriptions
             // 
@@ -91,6 +79,7 @@
             this.btnToPrescriptions.TabIndex = 2;
             this.btnToPrescriptions.Text = "Prescriptions";
             this.btnToPrescriptions.UseVisualStyleBackColor = false;
+            this.btnToPrescriptions.Click += new System.EventHandler(this.btnToPrescriptions_Click);
             // 
             // btnToPatients
             // 
@@ -139,7 +128,7 @@
             // mnuFileExit
             // 
             this.mnuFileExit.Name = "mnuFileExit";
-            this.mnuFileExit.Size = new System.Drawing.Size(180, 22);
+            this.mnuFileExit.Size = new System.Drawing.Size(93, 22);
             this.mnuFileExit.Text = "&Exit";
             this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
             // 
@@ -178,7 +167,6 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlHome;
-        private System.Windows.Forms.Button btnSettings;
         private System.Windows.Forms.Button btnRefills;
         private System.Windows.Forms.Button btnToPrescriptions;
         private System.Windows.Forms.Button btnToPatients;

@@ -33,5 +33,16 @@ namespace DoctorXYZ
         {
 
         }
+
+        private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            (new frmHome()).Show();
+            this.Hide();
+        }
     }
 }
