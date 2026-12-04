@@ -29,3 +29,6 @@ C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Verif
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Verify\DoctorXYZ.exe
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Verify\DoctorXYZ.pdb
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.frmAddPatient.resources
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.exe.config
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.exe
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.pdb

@@ -18,6 +18,7 @@ namespace DoctorXYZ
         public frmPatients()
         {
             InitializeComponent();
+            StyleDataGridView();
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -38,8 +39,8 @@ namespace DoctorXYZ
 
         }
 
-        private void AddPatient(
-    string patientID,
+        public void AddPatient(
+    string PatientID,
     string firstName,
     string lastName,
     string middleName,
@@ -59,11 +60,13 @@ namespace DoctorXYZ
 
             using (SqlConnection conn = new SqlConnection(connString))
             {
-                using (SqlCommand cmd = new SqlCommand("ADD_PATIENT", conn))
+                using (SqlCommand cmd = new SqlCommand("dbo.ADD_PATIENT", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
-                    cmd.Parameters.Add("@PATIENT_ID", SqlDbType.VarChar, 7).Value = patientID;
+
+                    cmd.Parameters.Add("@PATIENT_ID", SqlDbType.VarChar, 25).Value = PatientID;
+
                     cmd.Parameters.Add("@PATIENT_FIRST_NAME", SqlDbType.VarChar, 25).Value = firstName;
                     cmd.Parameters.Add("@PATIENT_LAST_NAME", SqlDbType.VarChar, 25).Value = lastName;
 
@@ -108,7 +111,9 @@ namespace DoctorXYZ
 
         private void btnAddPatient_Click(object sender, EventArgs e)
         {
-
+            frmAddPatient addPatientForm = new frmAddPatient();
+            addPatientForm.Show();
+           
         }
 
         private void btnHomePatient_Click(object sender, EventArgs e)
@@ -118,6 +123,54 @@ namespace DoctorXYZ
             home.Show();
             this.Hide();
        
+        }
+        private void StyleDataGridView()
+        {
+            // General appearance
+            dataGridView1.BorderStyle = BorderStyle.None;
+            dataGridView1.BackgroundColor = Color.White;
+            dataGridView1.GridColor = Color.FromArgb(230, 230, 230);
+
+            // Font
+            dataGridView1.DefaultCellStyle.Font = new Font("Segoe UI", 10);
+
+            // Row appearance
+            dataGridView1.RowTemplate.Height = 38;
+            dataGridView1.DefaultCellStyle.BackColor = Color.White;
+            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 248, 252);
+            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(45, 45, 45);
+
+            // Selected row
+            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(210, 230, 250);
+            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.FromArgb(30, 30, 30);
+
+            // Column headers
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(35, 55, 85);
+            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            dataGridView1.ColumnHeadersHeight = 45;
+
+            // Remove row headers
+            dataGridView1.RowHeadersVisible = false;
+
+            // Borders
+            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+
+            // Selection settings
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.MultiSelect = false;
+
+            // Database grid settings
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+
+            // Automatically fit columns
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            // Disable automatic row resizing
+            dataGridView1.AllowUserToResizeRows = false;
         }
     }
 }
