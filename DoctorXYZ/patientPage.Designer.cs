@@ -246,6 +246,7 @@
             this.btnEditPatient.TabIndex = 11;
             this.btnEditPatient.Text = "Edit Patient";
             this.btnEditPatient.UseVisualStyleBackColor = true;
+            this.btnEditPatient.Click += new System.EventHandler(this.btnEditPatient_Click);
             // 
             // btnAddPatient
             // 

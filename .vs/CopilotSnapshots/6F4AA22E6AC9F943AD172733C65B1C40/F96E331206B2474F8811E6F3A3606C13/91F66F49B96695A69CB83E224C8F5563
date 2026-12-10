@@ -1,0 +1,139 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Net.NetworkInformation;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.AxHost;
+
+
+
+namespace DoctorXYZ
+{
+    public partial class EditPatient : Form
+    {
+        public EditPatient()
+        {
+            InitializeComponent();
+
+            SetPlaceholder(txtPatientID, "Enter Patient ID");
+            SetPlaceholder(txtFirstName, "First Name");
+            SetPlaceholder(txtLastName, "Last Name");
+            SetPlaceholder(txtMiddleName, "Middle Name");
+            SetPlaceholder(txtCellPhone, "Cell Phone");
+            SetPlaceholder(txtHomePhone, "Home Phone");
+            SetPlaceholder(txtEmail1, "Email Address");
+            SetPlaceholder(txtEmail2, "Email Address 2 (Optional)");
+            SetPlaceholder(txtAccBal, "Account Balance");
+            SetPlaceholder(txtInsurance, "Insurance");
+            SetPlaceholder(txtStreet, "Street");
+            SetPlaceholder(txtCity, "City");
+            SetPlaceholder(txtZipCode, "Zip Code");
+
+
+           
+
+
+
+
+
+
+        }
+
+        private void SetPlaceholder(TextBox textBox, string placeholder)
+        {
+            textBox.Text = placeholder;
+            textBox.ForeColor = Color.Gray;
+
+            textBox.Enter += (sender, e) =>
+            {
+                if (textBox.Text == placeholder)
+                {
+                    textBox.Text = "";
+                    textBox.ForeColor = Color.Black;
+                }
+            };
+
+            textBox.Leave += (sender, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    textBox.Text = placeholder;
+                    textBox.ForeColor = Color.Gray;
+                }
+            };
+        }
+
+        private void txtState_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtZipCode_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string connectionString =
+                ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "SELECT * FROM PATIENT WHERE PATIENT_ID = @PatientID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@PatientID", txtPatientID.Text);
+
+                con.Open();
+
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    txtFirstName.Text = reader["PATIENT_FIRST_NAME"].ToString();
+                    txtLastName.Text = reader["PATIENT_LAST_NAME"].ToString();
+                    txtMiddleName.Text = reader["PATIENT_MIDDLE_NAME"].ToString();
+
+                    dtpDOB.Value = Convert.ToDateTime(reader["DOB"]);
+
+                    // Replace these with your actual control names
+                    txtCellPhone.Text = reader["PATIENT_CELL_PHONE"].ToString();
+                    txtHomePhone.Text = reader["PATIENT_HOME_PHONE"].ToString();
+                    txtEmail1.Text = reader["PATIENT_EMAIL1"].ToString();
+                    txtEmail2.Text = reader["PATIENT_EMAIL2"].ToString();
+
+                    cmbGender.SelectedValue = reader["PATIENT_GENDER"].ToString();
+
+                    txtAccBal.Text = reader["PATIENT_ACCOUNT_BALANCE"].ToString();
+                    txtInsurance.Text = reader["INSURANCE_PROVIDER"].ToString();
+
+                    txtStreet.Text = reader["PATIENT_STREET"].ToString();
+                    txtCity.Text = reader["PATIENT_CITY"].ToString();
+                    cmbstate.SelectedValue = reader["PATIENT_STATE"].ToString();
+                    txtZipCode.Text = reader["PATIENT_ZIP"].ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Patient not found.");
+                }
+
+                reader.Close();
+            }
+
+
+
+        }
+    }
+}

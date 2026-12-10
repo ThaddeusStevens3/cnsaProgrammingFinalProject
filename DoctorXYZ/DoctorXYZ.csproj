@@ -47,10 +47,33 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="addp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="addp.Designer.cs">
+      <DependentUpon>addp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditPatient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditPatient.Designer.cs">
+      <DependentUpon>EditPatient.cs</DependentUpon>
+    </Compile>
     <Compile Include="FinalDatabaseV1DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>FinalDatabaseV1DataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FinalDatabaseV1DataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FinalDatabaseV1DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefills.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefills.Designer.cs">
+      <DependentUpon>frmRefills.cs</DependentUpon>
     </Compile>
     <Compile Include="frmAddPatient.cs">
       <SubType>Form</SubType>
@@ -58,17 +81,17 @@
     <Compile Include="frmAddPatient.Designer.cs">
       <DependentUpon>frmAddPatient.cs</DependentUpon>
     </Compile>
+    <Compile Include="homePage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="homePage.Designer.cs">
+      <DependentUpon>homePage.cs</DependentUpon>
+    </Compile>
     <Compile Include="settingsPage.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="settingsPage.Designer.cs">
       <DependentUpon>settingsPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="refillPage.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="refillPage.Designer.cs">
-      <DependentUpon>refillPage.cs</DependentUpon>
     </Compile>
     <Compile Include="prescriptionPage.cs">
       <SubType>Form</SubType>
@@ -82,12 +105,6 @@
     <Compile Include="patientPage.Designer.cs">
       <DependentUpon>patientPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="homePage.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="homePage.Designer.cs">
-      <DependentUpon>homePage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="XYZINCDataSet.Designer.cs">
@@ -95,6 +112,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>XYZINCDataSet.xsd</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="addp.resx">
+      <DependentUpon>addp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditPatient.resx">
+      <DependentUpon>EditPatient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefills.resx">
+      <DependentUpon>frmRefills.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAddPatient.resx">
       <DependentUpon>frmAddPatient.cs</DependentUpon>
     </EmbeddedResource>
@@ -115,10 +141,8 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="refillPage.resx">
-      <DependentUpon>refillPage.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="settingsPage.resx">
       <DependentUpon>settingsPage.cs</DependentUpon>
     </EmbeddedResource>
@@ -132,6 +156,17 @@
     </None>
     <None Include="FinalDatabaseV1DataSet.xss">
       <DependentUpon>FinalDatabaseV1DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="FinalDatabaseV1DataSet1.xsc">
+      <DependentUpon>FinalDatabaseV1DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="FinalDatabaseV1DataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FinalDatabaseV1DataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FinalDatabaseV1DataSet1.xss">
+      <DependentUpon>FinalDatabaseV1DataSet1.xsd</DependentUpon>
     </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

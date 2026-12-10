@@ -30,7 +30,12 @@ namespace DoctorXYZ
         {
             // TODO: This line of code loads data into the 'finalDatabaseV1DataSet.PATIENT' table. You can move, or remove it, as needed.
             this.pATIENTTableAdapter1.Fill(this.finalDatabaseV1DataSet.PATIENT);
-           
+            // Fix DataGridView formatting
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dataGridView1.ScrollBars = ScrollBars.Both;
+            dataGridView1.AllowUserToResizeColumns = true;
+            dataGridView1.RowHeadersVisible = false;
 
         }
 
@@ -38,6 +43,12 @@ namespace DoctorXYZ
         {
 
         }
+        public void RefreshGrid()
+        {
+            this.pATIENTTableAdapter1.Fill(this.finalDatabaseV1DataSet.PATIENT);
+            dataGridView1.Refresh();
+        }
+
 
         public void AddPatient(
     string PatientID,
@@ -171,6 +182,12 @@ namespace DoctorXYZ
 
             // Disable automatic row resizing
             dataGridView1.AllowUserToResizeRows = false;
+        }
+
+        private void btnEditPatient_Click(object sender, EventArgs e)
+        {
+            EditPatient editPatientForm = new EditPatient();
+            editPatientForm.Show();
         }
     }
 }

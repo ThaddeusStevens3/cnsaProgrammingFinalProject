@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHome = new System.Windows.Forms.Panel();
-            this.btnSettings = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnRefills = new System.Windows.Forms.Button();
             this.btnToPrescriptions = new System.Windows.Forms.Button();
             this.btnToPatients = new System.Windows.Forms.Button();
@@ -41,6 +41,7 @@
             this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlHome.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.mnuHome.SuspendLayout();
             this.mnuContext.SuspendLayout();
             this.SuspendLayout();
@@ -48,55 +49,59 @@
             // pnlHome
             // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
-            this.pnlHome.Controls.Add(this.btnSettings);
+            this.pnlHome.Controls.Add(this.pictureBox1);
             this.pnlHome.Controls.Add(this.btnRefills);
             this.pnlHome.Controls.Add(this.btnToPrescriptions);
             this.pnlHome.Controls.Add(this.btnToPatients);
             this.pnlHome.Controls.Add(this.lblTitleHome);
             this.pnlHome.Controls.Add(this.mnuHome);
-            this.pnlHome.Location = new System.Drawing.Point(125, 65);
+            this.pnlHome.Location = new System.Drawing.Point(12, 12);
             this.pnlHome.Name = "pnlHome";
-            this.pnlHome.Size = new System.Drawing.Size(551, 320);
+            this.pnlHome.Size = new System.Drawing.Size(760, 426);
             this.pnlHome.TabIndex = 1;
             // 
-            // btnSettings
+            // pictureBox1
             // 
-            this.btnSettings.BackColor = System.Drawing.Color.Indigo;
-            this.btnSettings.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnSettings.Location = new System.Drawing.Point(451, 276);
-            this.btnSettings.Name = "btnSettings";
-            this.btnSettings.Size = new System.Drawing.Size(73, 31);
-            this.btnSettings.TabIndex = 4;
-            this.btnSettings.Text = "Settings";
-            this.btnSettings.UseVisualStyleBackColor = false;
+            this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.pictureBox1.Image = global::DoctorXYZ.Properties.Resources.Designer__1_;
+            this.pictureBox1.Location = new System.Drawing.Point(359, 27);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(398, 399);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 6;
+            this.pictureBox1.TabStop = false;
             // 
             // btnRefills
             // 
             this.btnRefills.BackColor = System.Drawing.Color.Indigo;
             this.btnRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnRefills.Location = new System.Drawing.Point(325, 112);
+            this.btnRefills.Location = new System.Drawing.Point(14, 320);
             this.btnRefills.Name = "btnRefills";
-            this.btnRefills.Size = new System.Drawing.Size(94, 86);
+            this.btnRefills.Size = new System.Drawing.Size(94, 93);
             this.btnRefills.TabIndex = 3;
             this.btnRefills.Text = "Refills";
             this.btnRefills.UseVisualStyleBackColor = false;
+            this.btnRefills.Click += new System.EventHandler(this.btnRefills_Click);
             // 
             // btnToPrescriptions
             // 
             this.btnToPrescriptions.BackColor = System.Drawing.Color.Indigo;
             this.btnToPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnToPrescriptions.Location = new System.Drawing.Point(225, 112);
+            this.btnToPrescriptions.Location = new System.Drawing.Point(14, 172);
             this.btnToPrescriptions.Name = "btnToPrescriptions";
             this.btnToPrescriptions.Size = new System.Drawing.Size(94, 86);
             this.btnToPrescriptions.TabIndex = 2;
             this.btnToPrescriptions.Text = "Prescriptions";
             this.btnToPrescriptions.UseVisualStyleBackColor = false;
+            this.btnToPrescriptions.Click += new System.EventHandler(this.btnToPrescriptions_Click);
             // 
             // btnToPatients
             // 
             this.btnToPatients.BackColor = System.Drawing.Color.Indigo;
             this.btnToPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnToPatients.Location = new System.Drawing.Point(125, 112);
+            this.btnToPatients.Location = new System.Drawing.Point(14, 38);
             this.btnToPatients.Name = "btnToPatients";
             this.btnToPatients.Size = new System.Drawing.Size(94, 86);
             this.btnToPatients.TabIndex = 1;
@@ -109,7 +114,7 @@
             this.lblTitleHome.AutoSize = true;
             this.lblTitleHome.BackColor = System.Drawing.Color.Transparent;
             this.lblTitleHome.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTitleHome.Location = new System.Drawing.Point(244, 58);
+            this.lblTitleHome.Location = new System.Drawing.Point(268, 38);
             this.lblTitleHome.Name = "lblTitleHome";
             this.lblTitleHome.Size = new System.Drawing.Size(52, 13);
             this.lblTitleHome.TabIndex = 0;
@@ -123,7 +128,7 @@
             this.mnuFile});
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
-            this.mnuHome.Size = new System.Drawing.Size(551, 24);
+            this.mnuHome.Size = new System.Drawing.Size(760, 24);
             this.mnuHome.TabIndex = 5;
             this.mnuHome.Text = "menuStrip1";
             // 
@@ -168,6 +173,7 @@
             this.Text = "frmHome";
             this.pnlHome.ResumeLayout(false);
             this.pnlHome.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.mnuHome.ResumeLayout(false);
             this.mnuHome.PerformLayout();
             this.mnuContext.ResumeLayout(false);
@@ -178,7 +184,6 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlHome;
-        private System.Windows.Forms.Button btnSettings;
         private System.Windows.Forms.Button btnRefills;
         private System.Windows.Forms.Button btnToPrescriptions;
         private System.Windows.Forms.Button btnToPatients;
@@ -188,5 +193,6 @@
         private System.Windows.Forms.ToolStripMenuItem mnuFileExit;
         private System.Windows.Forms.ContextMenuStrip mnuContext;
         private System.Windows.Forms.ToolStripMenuItem mnuContextExit;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
