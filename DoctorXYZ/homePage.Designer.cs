@@ -30,12 +30,12 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHome = new System.Windows.Forms.Panel();
+            this.lblTitleHome = new System.Windows.Forms.Label();
             this.btnPhys = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnRefills = new System.Windows.Forms.Button();
             this.btnToPrescriptions = new System.Windows.Forms.Button();
             this.btnToPatients = new System.Windows.Forms.Button();
-            this.lblTitleHome = new System.Windows.Forms.Label();
             this.mnuHome = new System.Windows.Forms.MenuStrip();
             this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -54,23 +54,36 @@
             // pnlHome
             // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
+            this.pnlHome.Controls.Add(this.lblTitleHome);
             this.pnlHome.Controls.Add(this.btnPhys);
             this.pnlHome.Controls.Add(this.pictureBox1);
             this.pnlHome.Controls.Add(this.btnRefills);
             this.pnlHome.Controls.Add(this.btnToPrescriptions);
             this.pnlHome.Controls.Add(this.btnToPatients);
-            this.pnlHome.Controls.Add(this.lblTitleHome);
             this.pnlHome.Controls.Add(this.mnuHome);
             this.pnlHome.Location = new System.Drawing.Point(12, 12);
             this.pnlHome.Name = "pnlHome";
             this.pnlHome.Size = new System.Drawing.Size(760, 426);
             this.pnlHome.TabIndex = 1;
             // 
+            // lblTitleHome
+            // 
+            this.lblTitleHome.AutoSize = true;
+            this.lblTitleHome.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitleHome.Font = new System.Drawing.Font("Georgia", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitleHome.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblTitleHome.Location = new System.Drawing.Point(230, 33);
+            this.lblTitleHome.Name = "lblTitleHome";
+            this.lblTitleHome.Size = new System.Drawing.Size(235, 56);
+            this.lblTitleHome.TabIndex = 0;
+            this.lblTitleHome.Text = "Louis MD";
+            this.lblTitleHome.Click += new System.EventHandler(this.lblTitle_Click);
+            // 
             // btnPhys
             // 
             this.btnPhys.BackColor = System.Drawing.Color.Indigo;
             this.btnPhys.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnPhys.Location = new System.Drawing.Point(14, 238);
+            this.btnPhys.Location = new System.Drawing.Point(26, 222);
             this.btnPhys.Name = "btnPhys";
             this.btnPhys.Size = new System.Drawing.Size(94, 86);
             this.btnPhys.TabIndex = 7;
@@ -95,7 +108,7 @@
             // 
             this.btnRefills.BackColor = System.Drawing.Color.Indigo;
             this.btnRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnRefills.Location = new System.Drawing.Point(14, 330);
+            this.btnRefills.Location = new System.Drawing.Point(26, 314);
             this.btnRefills.Name = "btnRefills";
             this.btnRefills.Size = new System.Drawing.Size(94, 93);
             this.btnRefills.TabIndex = 3;
@@ -107,7 +120,7 @@
             // 
             this.btnToPrescriptions.BackColor = System.Drawing.Color.Indigo;
             this.btnToPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnToPrescriptions.Location = new System.Drawing.Point(14, 130);
+            this.btnToPrescriptions.Location = new System.Drawing.Point(26, 130);
             this.btnToPrescriptions.Name = "btnToPrescriptions";
             this.btnToPrescriptions.Size = new System.Drawing.Size(94, 86);
             this.btnToPrescriptions.TabIndex = 2;
@@ -119,25 +132,13 @@
             // 
             this.btnToPatients.BackColor = System.Drawing.Color.Indigo;
             this.btnToPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnToPatients.Location = new System.Drawing.Point(14, 38);
+            this.btnToPatients.Location = new System.Drawing.Point(26, 38);
             this.btnToPatients.Name = "btnToPatients";
             this.btnToPatients.Size = new System.Drawing.Size(94, 86);
             this.btnToPatients.TabIndex = 1;
             this.btnToPatients.Text = "Patients";
             this.btnToPatients.UseVisualStyleBackColor = false;
             this.btnToPatients.Click += new System.EventHandler(this.btnToPatients_Click);
-            // 
-            // lblTitleHome
-            // 
-            this.lblTitleHome.AutoSize = true;
-            this.lblTitleHome.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitleHome.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTitleHome.Location = new System.Drawing.Point(268, 38);
-            this.lblTitleHome.Name = "lblTitleHome";
-            this.lblTitleHome.Size = new System.Drawing.Size(52, 13);
-            this.lblTitleHome.TabIndex = 0;
-            this.lblTitleHome.Text = "Louis MD";
-            this.lblTitleHome.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // mnuHome
             // 
@@ -183,6 +184,7 @@
             this.mnuPatients.Name = "mnuPatients";
             this.mnuPatients.Size = new System.Drawing.Size(61, 20);
             this.mnuPatients.Text = "&Patients";
+            this.mnuPatients.ToolTipText = "Navigate to the patient page.";
             // 
             // mnuPrescriptions
             // 
@@ -190,6 +192,7 @@
             this.mnuPrescriptions.Name = "mnuPrescriptions";
             this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
             this.mnuPrescriptions.Text = "&Prescriptions";
+            this.mnuPrescriptions.ToolTipText = "Navigate to the prescription page.";
             // 
             // mnuRefills
             // 
@@ -197,6 +200,7 @@
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
+            this.mnuRefills.ToolTipText = "Navviate to the Refills Page.";
             // 
             // mnuContext
             // 

@@ -26,7 +26,7 @@ namespace DoctorXYZ
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmHome());
+            ApplicationMenu.ReturnHome(this);
         }
 
         private void mnuFileExit_Click(object sender, EventArgs e)

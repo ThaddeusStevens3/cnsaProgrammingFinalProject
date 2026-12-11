@@ -17,11 +17,14 @@ C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Verif
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.exe.config
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.exe
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\VerificationOutput\DoctorXYZ.pdb
-C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.exe
-C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.exe.config
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.csproj.AssemblyReference.cache
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.exe.config
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.exe
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.pdb
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.addp.resources
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.EditDoctor.resources
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.EditPatient.resources
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.EditRefill.resources
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.frmPhys.resources
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.Form2.resources
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.frmAddPatient.resources
@@ -34,5 +37,4 @@ C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.csproj.CoreCompileInputs.cache
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.exe
 C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.pdb
-C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\bin\Debug\DoctorXYZ.pdb
-C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.EditDoctor.resources
+C:\Users\JMoyer\Documents\GitHub\cnsaProgrammingFinalProject\DoctorXYZ\obj\Debug\DoctorXYZ.AddRefill.resources

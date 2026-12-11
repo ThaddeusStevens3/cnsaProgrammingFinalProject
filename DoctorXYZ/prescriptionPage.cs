@@ -26,9 +26,7 @@ namespace DoctorXYZ
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            frmHome home = new frmHome();
-            home.Show();
-            this.Hide();
+            ApplicationMenu.ReturnHome(this);
         }
 
         private void frmPrescriptions_Load(object sender, EventArgs e)

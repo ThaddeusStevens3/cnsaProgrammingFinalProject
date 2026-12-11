@@ -83,7 +83,7 @@ namespace DoctorXYZ
 
         private void btnPhys_Click(object sender, EventArgs e)
         {
-            (new frmPhys()).Show();
+            (new frmDoctor()).Show();
             this.Hide();
         }
 
@@ -102,10 +102,11 @@ namespace DoctorXYZ
             ToolStripMenuItem prescriptionsMenu,
             ToolStripMenuItem refillsMenu)
         {
+            RegisterFormForHomeReturn(currentForm);
             fileMenu.DropDownItems.Clear();
             fileMenu.DropDownItems.Add(homeItem);
             fileMenu.DropDownItems.Add(exitItem);
-            homeItem.Click += (sender, e) => Navigate(currentForm, GetOrCreate(() => new frmHome()));
+            homeItem.Click += (sender, e) => ReturnHome(currentForm);
             exitItem.Click += (sender, e) => currentForm.Close();
 
             patientsMenu.DropDownItems.Clear();
@@ -125,6 +126,8 @@ namespace DoctorXYZ
             refillsMenu.DropDownItems.Clear();
             refillsMenu.DropDownItems.Add("View Refills", null, (sender, e) =>
                 Navigate(currentForm, GetOrCreate(() => new Form2())));
+            refillsMenu.DropDownItems.Add("Add Refill", null, (sender, e) =>
+                Navigate(currentForm, GetOrCreate(() => new AddRefill())));
 
             ToolStripMenuItem physiciansMenu = new ToolStripMenuItem("&Physicians");
             physiciansMenu.ForeColor = System.Drawing.Color.White;
@@ -133,6 +136,63 @@ namespace DoctorXYZ
             physiciansMenu.DropDownItems.Add("Edit Doctor", null, (sender, e) =>
                 Navigate(currentForm, GetOrCreate(() => new EditDoctor())));
             patientsMenu.Owner.Items.Add(physiciansMenu);
+        }
+
+        public static void ReturnHome(Form currentForm)
+        {
+            frmHome home = GetHomeForm();
+            if (!home.Visible)
+            {
+                home.Show();
+            }
+
+            home.Activate();
+            if (currentForm != home)
+            {
+                currentForm.Hide();
+            }
+        }
+
+        public static void RegisterFormForHomeReturn(Form currentForm)
+        {
+            if (currentForm is frmHome)
+            {
+                return;
+            }
+
+            currentForm.FormClosed += (sender, e) => ReturnHomeAfterClose();
+        }
+
+        private static void ReturnHomeAfterClose()
+        {
+            frmHome home = GetHomeForm();
+            if (!home.Visible)
+            {
+                home.Show();
+            }
+
+            home.Activate();
+        }
+
+        private static frmHome GetHomeForm()
+        {
+            frmHome[] homeForms = Application.OpenForms.OfType<frmHome>().ToArray();
+            frmHome home = homeForms.FirstOrDefault(form => form.Visible) ?? homeForms.FirstOrDefault();
+
+            if (home == null)
+            {
+                return new frmHome();
+            }
+
+            foreach (frmHome otherHome in homeForms)
+            {
+                if (otherHome != home && otherHome.Visible)
+                {
+                    otherHome.Hide();
+                }
+            }
+
+            return home;
         }
 
         private static T GetOrCreate<T>(Func<T> createForm) where T : Form

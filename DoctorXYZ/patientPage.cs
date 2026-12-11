@@ -130,11 +130,7 @@ namespace DoctorXYZ
 
         private void btnHomePatient_Click(object sender, EventArgs e)
         {
-            
-           frmHome home = new frmHome();
-            home.Show();
-            this.Hide();
-       
+            ApplicationMenu.ReturnHome(this);
         }
         private void StyleDataGridView()
         {

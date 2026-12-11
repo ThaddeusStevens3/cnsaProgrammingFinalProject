@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -99,19 +99,6 @@
             this.groupBox1.Text = "Prescription details";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.ContextMenuStrip = this.mnuContext;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
-            this.label8.Location = new System.Drawing.Point(30, 238);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(96, 15);
-            this.label8.TabIndex = 18;
-            this.label8.Text = "Prescription date";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
-            // 
             // mnuContext
             // 
             this.mnuContext.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -125,6 +112,19 @@
             this.mnuContextExit.Size = new System.Drawing.Size(92, 22);
             this.mnuContextExit.Text = "Exit";
             this.mnuContextExit.Click += new System.EventHandler(this.mnuFileExit_Click);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.ContextMenuStrip = this.mnuContext;
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
+            this.label8.Location = new System.Drawing.Point(30, 238);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(96, 15);
+            this.label8.TabIndex = 18;
+            this.label8.Text = "Prescription date";
+            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // label7
             // 

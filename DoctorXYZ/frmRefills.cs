@@ -6,28 +6,55 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace DoctorXYZ
 {
     public partial class Form2 : Form
     {
+        private readonly FinalDatabaseV1DataSet1 refillDataSet = new FinalDatabaseV1DataSet1();
+        private readonly FinalDatabaseV1DataSet1TableAdapters.REFILLSTableAdapter refillTableAdapter =
+            new FinalDatabaseV1DataSet1TableAdapters.REFILLSTableAdapter();
+
         public Form2()
         {
             InitializeComponent();
+            dataGridView1.AutoGenerateColumns = true;
+            dataGridView1.DataSource = refillDataSet.REFILLS;
+            VisibleChanged += Form2_VisibleChanged;
             ApplicationMenu.Configure(this, mnuFile, mnuFileHome, exitToolStripMenuItem, mnuPatients, mnuPrescriptions, mnuRefills);
+        }
+
+        private void Form2_VisibleChanged(object sender, EventArgs e)
+        {
+            if (Visible)
+            {
+                LoadRefills();
+            }
+        }
+
+        private void LoadRefills()
+        {
+            try
+            {
+                refillTableAdapter.Fill(refillDataSet.REFILLS);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Unable to load refills: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            (new AddRefill()).Show();
+            Hide();
         }
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            frmHome home = new frmHome();
-            home.Show();
-            this.Hide();
+            ApplicationMenu.ReturnHome(this);
         }
 
         private void pnlHome_Paint(object sender, PaintEventArgs e)
@@ -90,8 +117,12 @@ namespace DoctorXYZ
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            frmHome home = new frmHome();
-            home.Show();
+            ApplicationMenu.ReturnHome(this);
+        }
+
+        private void btnEditRefill_Click(object sender, EventArgs e)
+        {
+            (new EditRefill()).Show();
             this.Hide();
         }
     }

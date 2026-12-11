@@ -29,7 +29,7 @@ namespace DoctorXYZ
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmHome());
+            ApplicationMenu.ReturnHome(this);
         }
 
         private void mnuFileExit_Click(object sender, EventArgs e)
@@ -171,8 +171,7 @@ namespace DoctorXYZ
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
-            NavigateTo(new frmHome());
+            ApplicationMenu.ReturnHome(this);
         }
 
         private void txtEmail_TextChanged(object sender, EventArgs e)
