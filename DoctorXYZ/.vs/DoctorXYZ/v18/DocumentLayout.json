@@ -3,40 +3,88 @@
   "WorkspaceRootPath": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\editdoctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editdoctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\editdoctor.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editdoctor.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\editdoctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editdoctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmaddpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmaddpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\frmphys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmphys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmphys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmphys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\editpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\editpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:addp.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:addp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:homepage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:prescriptionpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|c:\\users\\jmoyer\\documents\\github\\cnsaprogrammingfinalproject\\doctorxyz\\patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:patientpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\settingspage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:settingspage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\editpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:editpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homepage.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -45,6 +93,26 @@
     {
       "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\properties\\settings.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:properties\\settings.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientpage.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:patientpage.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionpage.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:prescriptionpage.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmrefills.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmrefills.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmphys.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31C21AEF-04FD-45A1-B54E-0FC37966BFDF}|DoctorXYZ.csproj|solutionrelative:frmphys.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,138 +122,290 @@
       "DocumentGroups": [
         {
           "DockedWidth": 199,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "patientPage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
-              "RelativeDocumentMoniker": "patientPage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs [Design]",
-              "RelativeToolTip": "patientPage.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T16:17:59.758Z",
-              "IsPinned": true,
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "patientPage.cs",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
-              "RelativeDocumentMoniker": "patientPage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
-              "RelativeToolTip": "patientPage.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAwwDAAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T16:18:04.422Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "addp.cs",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs",
-              "RelativeDocumentMoniker": "addp.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs",
-              "RelativeToolTip": "addp.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAAAF8AAAAgAAAAAAAAAA==",
+              "Title": "EditDoctor.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.cs",
+              "RelativeDocumentMoniker": "EditDoctor.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.cs [Design]",
+              "RelativeToolTip": "EditDoctor.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T15:59:49.339Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "prescriptionPage.cs",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
-              "RelativeDocumentMoniker": "prescriptionPage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
-              "RelativeToolTip": "prescriptionPage.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAowCkAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T16:37:14.088Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "prescriptionPage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
-              "RelativeDocumentMoniker": "prescriptionPage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs [Design]",
-              "RelativeToolTip": "prescriptionPage.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T16:39:29.492Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "frmAddPatient.cs",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
-              "RelativeDocumentMoniker": "frmAddPatient.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
-              "RelativeToolTip": "frmAddPatient.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAgwDIAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T16:09:02.405Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "frmAddPatient.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
-              "RelativeDocumentMoniker": "frmAddPatient.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs [Design]",
-              "RelativeToolTip": "frmAddPatient.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T13:44:13.602Z",
+              "WhenOpened": "2026-12-11T14:10:00.424Z",
               "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "homePage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs",
-              "RelativeDocumentMoniker": "homePage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs [Design]",
-              "RelativeToolTip": "homePage.cs [Design]",
+              "Title": "patientPage.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
+              "RelativeDocumentMoniker": "patientPage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs [Design]",
+              "RelativeToolTip": "patientPage.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T16:14:15.751Z",
+              "WhenOpened": "2026-12-11T13:34:15.507Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "frmPhys.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.cs",
+              "RelativeDocumentMoniker": "frmPhys.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.cs [Design]",
+              "RelativeToolTip": "frmPhys.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T22:42:27.771Z",
               "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "settingsPage.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\settingsPage.cs",
-              "RelativeDocumentMoniker": "settingsPage.cs",
-              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\settingsPage.cs [Design]",
-              "RelativeToolTip": "settingsPage.cs [Design]",
+              "Title": "frmPhys.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.cs",
+              "RelativeDocumentMoniker": "frmPhys.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.cs",
+              "RelativeToolTip": "frmPhys.cs",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAlwLcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T15:26:57.962Z",
+              "WhenOpened": "2026-12-10T22:43:55.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "frmAddPatient.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.Designer.cs",
+              "RelativeDocumentMoniker": "frmAddPatient.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.Designer.cs",
+              "RelativeToolTip": "frmAddPatient.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:14:04.559Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "prescriptionPage.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
+              "RelativeDocumentMoniker": "prescriptionPage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs [Design]",
+              "RelativeToolTip": "prescriptionPage.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T16:39:29.492Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 9,
+              "Title": "frmRefills.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.cs",
+              "RelativeDocumentMoniker": "frmRefills.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.cs [Design]",
+              "RelativeToolTip": "frmRefills.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T21:40:59.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "prescriptionPage.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
+              "RelativeDocumentMoniker": "prescriptionPage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.cs",
+              "RelativeToolTip": "prescriptionPage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:10.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "patientPage.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
+              "RelativeDocumentMoniker": "patientPage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.cs",
+              "RelativeToolTip": "patientPage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAawAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:10.853Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EditPatient.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.cs",
+              "RelativeDocumentMoniker": "EditPatient.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.cs [Design]",
+              "RelativeToolTip": "EditPatient.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T22:35:59.534Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "frmRefills.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.cs",
+              "RelativeDocumentMoniker": "frmRefills.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.cs",
+              "RelativeToolTip": "frmRefills.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAABQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:10.999Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "patientPage.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.Designer.cs",
+              "RelativeDocumentMoniker": "patientPage.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\patientPage.Designer.cs",
+              "RelativeToolTip": "patientPage.Designer.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:11.106Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "prescriptionPage.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.Designer.cs",
+              "RelativeDocumentMoniker": "prescriptionPage.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\prescriptionPage.Designer.cs",
+              "RelativeToolTip": "prescriptionPage.Designer.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:11.18Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "frmRefills.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.Designer.cs",
+              "RelativeDocumentMoniker": "frmRefills.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmRefills.Designer.cs",
+              "RelativeToolTip": "frmRefills.Designer.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:31:11.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "frmAddPatient.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
+              "RelativeDocumentMoniker": "frmAddPatient.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs [Design]",
+              "RelativeToolTip": "frmAddPatient.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:13:05.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "EditPatient.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.Designer.cs",
+              "RelativeDocumentMoniker": "EditPatient.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.Designer.cs",
+              "RelativeToolTip": "EditPatient.Designer.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAIAzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:25:33.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "addp.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs",
+              "RelativeDocumentMoniker": "addp.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs",
+              "RelativeToolTip": "addp.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T23:13:09.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "addp.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.Designer.cs",
+              "RelativeDocumentMoniker": "addp.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.Designer.cs",
+              "RelativeToolTip": "addp.Designer.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAIAzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:10:53.702Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "addp.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs",
+              "RelativeDocumentMoniker": "addp.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\addp.cs [Design]",
+              "RelativeToolTip": "addp.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:01:15.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "homePage.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs",
+              "RelativeDocumentMoniker": "homePage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs [Design]",
+              "RelativeToolTip": "homePage.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T21:49:11.424Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "EditPatient.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.cs",
+              "RelativeDocumentMoniker": "EditPatient.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditPatient.cs",
+              "RelativeToolTip": "EditPatient.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAABBwAkBAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T22:31:42.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "frmAddPatient.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
+              "RelativeDocumentMoniker": "frmAddPatient.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmAddPatient.cs",
+              "RelativeToolTip": "frmAddPatient.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAABQwEMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T16:09:02.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
               "Title": "homePage.Designer.cs",
               "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.Designer.cs",
               "RelativeDocumentMoniker": "homePage.Designer.cs",
               "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.Designer.cs",
               "RelativeToolTip": "homePage.Designer.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAcwAIAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwAIAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T14:31:55.392Z",
               "EditorCaption": "",
@@ -193,7 +413,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 22,
               "Title": "Settings.Designer.cs",
               "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\Properties\\Settings.Designer.cs",
               "RelativeDocumentMoniker": "Properties\\Settings.Designer.cs",
@@ -201,9 +421,7 @@
               "RelativeToolTip": "Properties\\Settings.Designer.cs",
               "ViewState": "AgIAAB4AAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T16:32:49.98Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-03T16:32:49.98Z"
             }
           ]
         },
@@ -214,6 +432,81 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "358f6047-b2da-4643-a8c5-32e35c67a7c7",
+        "Display": 0,
+        "X": 431,
+        "Y": 173,
+        "Width": 1239,
+        "Height": 751,
+        "WindowState": 0
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EditDoctor.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.Designer.cs",
+              "RelativeDocumentMoniker": "EditDoctor.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.Designer.cs",
+              "RelativeToolTip": "EditDoctor.Designer.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAAAG4CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:59:17.486Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EditDoctor.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.cs",
+              "RelativeDocumentMoniker": "EditDoctor.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\EditDoctor.cs",
+              "RelativeToolTip": "EditDoctor.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAUwAoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:58:47.642Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "frmPhys.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.Designer.cs",
+              "RelativeDocumentMoniker": "frmPhys.Designer.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\frmPhys.Designer.cs",
+              "RelativeToolTip": "frmPhys.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T13:58:18.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "homePage.cs",
+              "DocumentMoniker": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs",
+              "RelativeDocumentMoniker": "homePage.cs",
+              "ToolTip": "C:\\Users\\JMoyer\\Documents\\GitHub\\cnsaProgrammingFinalProject\\DoctorXYZ\\homePage.cs",
+              "RelativeToolTip": "homePage.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAwwFMAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T21:49:34.912Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

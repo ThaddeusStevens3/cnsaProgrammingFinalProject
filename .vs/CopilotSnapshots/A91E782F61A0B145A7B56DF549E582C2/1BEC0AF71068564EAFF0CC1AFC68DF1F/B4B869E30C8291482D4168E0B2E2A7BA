@@ -1,0 +1,283 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class addp : Form
+    {
+        public addp()
+        {
+            InitializeComponent();
+            ConfigureForm();
+        }
+
+        private void ConfigureForm()
+        {
+            if (components == null)
+            {
+                components = new Container();
+            }
+
+            Text = "Add Prescription";
+            ClientSize = new Size(800, 530);
+            StartPosition = FormStartPosition.CenterParent;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            BackColor = Color.FromArgb(196, 240, 194);
+
+            groupBox1.Location = new Point(24, 82);
+            groupBox1.Size = new Size(752, 425);
+            groupBox1.Text = "Prescription details";
+            groupBox1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupBox1.ForeColor = Color.FromArgb(45, 45, 45);
+            groupBox1.BackColor = Color.White;
+
+            Label title = new Label
+            {
+                AutoSize = true,
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.Indigo,
+                Location = new Point(28, 36),
+                Text = "Add Prescription"
+            };
+            Controls.Add(title);
+
+            PositionField(txtPrescriptionID, label1, "Prescription ID", 30, 34, 310, 0);
+            PositionField(txtPatientID, label3, "Patient ID", 385, 34, 310, 1);
+            PositionField(txtPrescriptionName, label5, "Prescription name", 30, 102, 310, 2);
+            PositionField(cmbConsumptionMethod, label7, "Intake method", 385, 102, 310, 3);
+            PositionField(txtRefillNumber, label2, "Refill number", 30, 170, 310, 4);
+            PositionField(txtCost, label4, "Cost", 385, 170, 310, 5);
+            PositionField(dtpPrescriptionDate, label8, "Prescription date", 30, 238, 310, 6);
+            PositionField(txtCapsuleCount, label6, "Capsule count", 385, 238, 310, 7);
+
+            Label mgPerCapsuleLabel = new Label
+            {
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9F),
+                ForeColor = Color.FromArgb(45, 45, 45),
+                Location = new Point(385, 306),
+                Text = "Milligrams per capsule"
+            };
+            groupBox1.Controls.Add(mgPerCapsuleLabel);
+            txtMgPerCapsule.Location = new Point(385, 327);
+            txtMgPerCapsule.Size = new Size(310, 27);
+            txtMgPerCapsule.Font = new Font("Segoe UI", 10F);
+            txtMgPerCapsule.TabIndex = 8;
+
+            btnadd.Location = new Point(515, 372);
+            btnadd.Size = new Size(120, 34);
+            btnadd.Text = "Add prescription";
+            btnadd.BackColor = Color.Indigo;
+            btnadd.ForeColor = Color.White;
+            btnadd.FlatStyle = FlatStyle.Flat;
+            btnadd.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnadd.UseVisualStyleBackColor = false;
+            btnadd.TabIndex = 9;
+
+            Button btnCancel = new Button
+            {
+                Location = new Point(385, 372),
+                Size = new Size(115, 34),
+                Text = "Cancel",
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F),
+                TabIndex = 10
+            };
+            btnCancel.Click += (sender, e) => Close();
+            groupBox1.Controls.Add(btnCancel);
+            AcceptButton = btnadd;
+            CancelButton = btnCancel;
+
+            MenuStrip navigationMenu = new MenuStrip
+            {
+                BackColor = Color.Indigo,
+                ForeColor = Color.White,
+                Dock = DockStyle.Top,
+                Font = new Font("Segoe UI", 9F)
+            };
+            ToolStripMenuItem fileMenu = new ToolStripMenuItem("&File");
+            fileMenu.DropDownItems.Add("&Home", null, (sender, e) => NavigateTo(new frmHome()));
+            fileMenu.DropDownItems.Add("E&xit", null, (sender, e) => Close());
+            navigationMenu.Items.Add(fileMenu);
+            navigationMenu.Items.Add(CreateNavigationItem("&Patients", () => new frmPatients()));
+            navigationMenu.Items.Add(CreateNavigationItem("&Prescriptions", () => new frmPrescriptions()));
+            navigationMenu.Items.Add(CreateNavigationItem("&Refills", () => new Form2()));
+            Controls.Add(navigationMenu);
+            MainMenuStrip = navigationMenu;
+            navigationMenu.BringToFront();
+
+            ContextMenuStrip contextMenu = new ContextMenuStrip(components);
+            contextMenu.Items.Add("Exit", null, (sender, e) => Close());
+            ContextMenuStrip = contextMenu;
+            groupBox1.ContextMenuStrip = contextMenu;
+            foreach (Control control in groupBox1.Controls)
+            {
+                control.ContextMenuStrip = contextMenu;
+            }
+        }
+
+        private void PositionField(Control field, Label label, string caption, int x, int y, int width, int tabIndex)
+        {
+            label.AutoSize = true;
+            label.Font = new Font("Segoe UI", 9F);
+            label.ForeColor = Color.FromArgb(45, 45, 45);
+            label.Location = new Point(x, y);
+            label.Text = caption;
+
+            field.Location = new Point(x, y + 21);
+            field.Size = new Size(width, 27);
+            field.Font = new Font("Segoe UI", 10F);
+            field.TabIndex = tabIndex;
+
+            if (field is ComboBox comboBox)
+            {
+                comboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            }
+        }
+
+        private ToolStripMenuItem CreateNavigationItem(string caption, Func<Form> createForm)
+        {
+            ToolStripMenuItem item = new ToolStripMenuItem(caption)
+            {
+                ForeColor = Color.White
+            };
+            item.Click += (sender, e) => NavigateTo(createForm());
+            return item;
+        }
+
+        private void NavigateTo(Form form)
+        {
+            form.Show();
+            Close();
+        }
+
+        public int AddPrescription(
+        string prescriptionID,
+        string patientID,
+        string prescriptionName,
+        string consumptionMethod,
+        string refillNumber,
+        DateTime prescriptionDate,
+        string cost,
+        string capsuleCount,
+        string mgPerCapsule)
+        {
+            using (SqlConnection conn = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand("ADD_PRESCRIPTION", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_ID", prescriptionID);
+                    cmd.Parameters.AddWithValue("@PATIENT_ID", patientID);
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_NAME", prescriptionName);
+                    cmd.Parameters.AddWithValue("@CONSUMPTION_METHOD", consumptionMethod);
+
+                    cmd.Parameters.AddWithValue("@REFILL_NUMBER",
+                        string.IsNullOrWhiteSpace(refillNumber) ? (object)DBNull.Value : refillNumber);
+
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_DATE", prescriptionDate);
+
+                    cmd.Parameters.AddWithValue("@COST",
+                        string.IsNullOrWhiteSpace(cost) ? (object)DBNull.Value : cost);
+
+                    cmd.Parameters.AddWithValue("@CAPSULE_COUNT",
+                        string.IsNullOrWhiteSpace(capsuleCount) ? (object)DBNull.Value : capsuleCount);
+
+                    cmd.Parameters.AddWithValue("@mg_PER_CAPSULE",
+                        string.IsNullOrWhiteSpace(mgPerCapsule) ? (object)DBNull.Value : mgPerCapsule);
+
+                    SqlParameter returnValue = new SqlParameter();
+                    returnValue.Direction = ParameterDirection.ReturnValue;
+                    cmd.Parameters.Add(returnValue);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+
+                    return Convert.ToInt32(returnValue.Value);
+                }
+            }
+        }
+
+        private void btnadd_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtPrescriptionID.Text) ||
+                string.IsNullOrWhiteSpace(txtPatientID.Text) ||
+                string.IsNullOrWhiteSpace(txtPrescriptionName.Text) ||
+                string.IsNullOrWhiteSpace(cmbConsumptionMethod.Text))
+            {
+                MessageBox.Show("Enter a prescription ID, patient ID, prescription name, and intake method.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string prescriptionID = txtPrescriptionID.Text;
+            string patientID = txtPatientID.Text;
+            string prescriptionName = txtPrescriptionName.Text;
+            string consumptionMethod = cmbConsumptionMethod.Text;
+            string refillNumber = txtRefillNumber.Text;
+            DateTime prescriptionDate = dtpPrescriptionDate.Value;
+            string cost = txtCost.Text;
+            string capsuleCount = txtCapsuleCount.Text;
+            string mgPerCapsule = txtMgPerCapsule.Text;
+
+            try
+            {
+                AddPrescription(
+                    prescriptionID,
+                    patientID,
+                    prescriptionName,
+                    consumptionMethod,
+                    refillNumber,
+                    prescriptionDate,
+                    cost,
+                    capsuleCount,
+                    mgPerCapsule
+                );
+
+                MessageBox.Show("Prescription added successfully!");
+                
+                frmPrescriptions prescriptionForm = (frmPrescriptions)Application.OpenForms["frmPrescriptions"];
+                prescriptionForm.RefreshGrid1();
+                this.Close();
+
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show("Invalid Patient ID. Please enter an existing Patient ID.");
+                }
+                else
+                {
+                    MessageBox.Show("Database Error: " + ex.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

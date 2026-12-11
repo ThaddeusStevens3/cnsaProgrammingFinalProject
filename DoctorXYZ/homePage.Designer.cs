@@ -30,6 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHome = new System.Windows.Forms.Panel();
+            this.btnPhys = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnRefills = new System.Windows.Forms.Button();
             this.btnToPrescriptions = new System.Windows.Forms.Button();
@@ -38,6 +39,10 @@
             this.mnuHome = new System.Windows.Forms.MenuStrip();
             this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileHome = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlHome.SuspendLayout();
@@ -49,6 +54,7 @@
             // pnlHome
             // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
+            this.pnlHome.Controls.Add(this.btnPhys);
             this.pnlHome.Controls.Add(this.pictureBox1);
             this.pnlHome.Controls.Add(this.btnRefills);
             this.pnlHome.Controls.Add(this.btnToPrescriptions);
@@ -59,6 +65,18 @@
             this.pnlHome.Name = "pnlHome";
             this.pnlHome.Size = new System.Drawing.Size(760, 426);
             this.pnlHome.TabIndex = 1;
+            // 
+            // btnPhys
+            // 
+            this.btnPhys.BackColor = System.Drawing.Color.Indigo;
+            this.btnPhys.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.btnPhys.Location = new System.Drawing.Point(14, 238);
+            this.btnPhys.Name = "btnPhys";
+            this.btnPhys.Size = new System.Drawing.Size(94, 86);
+            this.btnPhys.TabIndex = 7;
+            this.btnPhys.Text = "Physician";
+            this.btnPhys.UseVisualStyleBackColor = false;
+            this.btnPhys.Click += new System.EventHandler(this.btnPhys_Click);
             // 
             // pictureBox1
             // 
@@ -77,7 +95,7 @@
             // 
             this.btnRefills.BackColor = System.Drawing.Color.Indigo;
             this.btnRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnRefills.Location = new System.Drawing.Point(14, 320);
+            this.btnRefills.Location = new System.Drawing.Point(14, 330);
             this.btnRefills.Name = "btnRefills";
             this.btnRefills.Size = new System.Drawing.Size(94, 93);
             this.btnRefills.TabIndex = 3;
@@ -89,7 +107,7 @@
             // 
             this.btnToPrescriptions.BackColor = System.Drawing.Color.Indigo;
             this.btnToPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnToPrescriptions.Location = new System.Drawing.Point(14, 172);
+            this.btnToPrescriptions.Location = new System.Drawing.Point(14, 130);
             this.btnToPrescriptions.Name = "btnToPrescriptions";
             this.btnToPrescriptions.Size = new System.Drawing.Size(94, 86);
             this.btnToPrescriptions.TabIndex = 2;
@@ -125,7 +143,10 @@
             // 
             this.mnuHome.BackColor = System.Drawing.Color.Indigo;
             this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuFile});
+            this.mnuFile,
+            this.mnuPatients,
+            this.mnuPrescriptions,
+            this.mnuRefills});
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(760, 24);
@@ -135,18 +156,47 @@
             // mnuFile
             // 
             this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuFileExit});
+            this.mnuFileExit,
+            this.mnuFileHome});
             this.mnuFile.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuFile.Name = "mnuFile";
             this.mnuFile.Size = new System.Drawing.Size(37, 20);
             this.mnuFile.Text = "&File";
+            this.mnuFile.Click += new System.EventHandler(this.mnuFile_Click);
             // 
             // mnuFileExit
             // 
             this.mnuFileExit.Name = "mnuFileExit";
-            this.mnuFileExit.Size = new System.Drawing.Size(92, 22);
+            this.mnuFileExit.Size = new System.Drawing.Size(107, 22);
             this.mnuFileExit.Text = "&Exit";
             this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
+            // 
+            // mnuFileHome
+            // 
+            this.mnuFileHome.Name = "mnuFileHome";
+            this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
+            this.mnuFileHome.Text = "&Home";
+            // 
+            // mnuPatients
+            // 
+            this.mnuPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuPatients.Name = "mnuPatients";
+            this.mnuPatients.Size = new System.Drawing.Size(61, 20);
+            this.mnuPatients.Text = "&Patients";
+            // 
+            // mnuPrescriptions
+            // 
+            this.mnuPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuPrescriptions.Name = "mnuPrescriptions";
+            this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
+            this.mnuPrescriptions.Text = "&Prescriptions";
+            // 
+            // mnuRefills
+            // 
+            this.mnuRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuRefills.Name = "mnuRefills";
+            this.mnuRefills.Size = new System.Drawing.Size(50, 20);
+            this.mnuRefills.Text = "&Refills";
             // 
             // mnuContext
             // 
@@ -194,5 +244,10 @@
         private System.Windows.Forms.ContextMenuStrip mnuContext;
         private System.Windows.Forms.ToolStripMenuItem mnuContextExit;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.ToolStripMenuItem mnuPatients;
+        private System.Windows.Forms.ToolStripMenuItem mnuPrescriptions;
+        private System.Windows.Forms.ToolStripMenuItem mnuRefills;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileHome;
+        private System.Windows.Forms.Button btnPhys;
     }
 }

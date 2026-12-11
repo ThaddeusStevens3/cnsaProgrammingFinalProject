@@ -59,6 +59,13 @@
             this.pATIENTBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.pATIENTTableAdapter = new DoctorXYZ.XYZINCDataSetTableAdapters.PATIENTTableAdapter();
             this.pATIENTTableAdapter1 = new DoctorXYZ.FinalDatabaseV1DataSetTableAdapters.PATIENTTableAdapter();
+            this.mnuHome = new System.Windows.Forms.MenuStrip();
+            this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileHome = new System.Windows.Forms.ToolStripMenuItem();
             lblTitlePatient = new System.Windows.Forms.Label();
             this.pnlHome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -68,6 +75,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSetBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource)).BeginInit();
+            this.mnuHome.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblTitlePatient
@@ -75,15 +83,17 @@
             lblTitlePatient.AutoSize = true;
             lblTitlePatient.BackColor = System.Drawing.Color.Transparent;
             lblTitlePatient.ForeColor = System.Drawing.SystemColors.ControlText;
-            lblTitlePatient.Location = new System.Drawing.Point(381, 20);
+            lblTitlePatient.Location = new System.Drawing.Point(353, 39);
             lblTitlePatient.Name = "lblTitlePatient";
             lblTitlePatient.Size = new System.Drawing.Size(45, 13);
             lblTitlePatient.TabIndex = 1;
             lblTitlePatient.Text = "Patients";
+            lblTitlePatient.Click += new System.EventHandler(this.lblTitlePatient_Click);
             // 
             // pnlHome
             // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
+            this.pnlHome.Controls.Add(this.mnuHome);
             this.pnlHome.Controls.Add(this.dataGridView1);
             this.pnlHome.Controls.Add(this.btnHomePatient);
             this.pnlHome.Controls.Add(this.btnEditPatient);
@@ -116,7 +126,7 @@
             this.pATIENTSTREETDataGridViewTextBoxColumn,
             this.pATIENTZIPDataGridViewTextBoxColumn});
             this.dataGridView1.DataSource = this.pATIENTBindingSource2;
-            this.dataGridView1.Location = new System.Drawing.Point(34, 61);
+            this.dataGridView1.Location = new System.Drawing.Point(50, 68);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(625, 291);
             this.dataGridView1.TabIndex = 13;
@@ -230,7 +240,7 @@
             // 
             // btnHomePatient
             // 
-            this.btnHomePatient.Location = new System.Drawing.Point(681, 257);
+            this.btnHomePatient.Location = new System.Drawing.Point(684, 387);
             this.btnHomePatient.Name = "btnHomePatient";
             this.btnHomePatient.Size = new System.Drawing.Size(75, 23);
             this.btnHomePatient.TabIndex = 12;
@@ -240,7 +250,7 @@
             // 
             // btnEditPatient
             // 
-            this.btnEditPatient.Location = new System.Drawing.Point(681, 101);
+            this.btnEditPatient.Location = new System.Drawing.Point(141, 374);
             this.btnEditPatient.Name = "btnEditPatient";
             this.btnEditPatient.Size = new System.Drawing.Size(75, 49);
             this.btnEditPatient.TabIndex = 11;
@@ -250,7 +260,7 @@
             // 
             // btnAddPatient
             // 
-            this.btnAddPatient.Location = new System.Drawing.Point(681, 46);
+            this.btnAddPatient.Location = new System.Drawing.Point(50, 374);
             this.btnAddPatient.Name = "btnAddPatient";
             this.btnAddPatient.Size = new System.Drawing.Size(75, 49);
             this.btnAddPatient.TabIndex = 10;
@@ -286,6 +296,64 @@
             // 
             this.pATIENTTableAdapter1.ClearBeforeFill = true;
             // 
+            // mnuHome
+            // 
+            this.mnuHome.BackColor = System.Drawing.Color.Indigo;
+            this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuFile,
+            this.mnuPatients,
+            this.mnuPrescriptions,
+            this.mnuRefills});
+            this.mnuHome.Location = new System.Drawing.Point(0, 0);
+            this.mnuHome.Name = "mnuHome";
+            this.mnuHome.Size = new System.Drawing.Size(776, 24);
+            this.mnuHome.TabIndex = 14;
+            this.mnuHome.Text = "menuStrip1";
+            // 
+            // mnuFile
+            // 
+            this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuFileExit,
+            this.mnuFileHome});
+            this.mnuFile.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuFile.Name = "mnuFile";
+            this.mnuFile.Size = new System.Drawing.Size(37, 20);
+            this.mnuFile.Text = "&File";
+            // 
+            // mnuFileExit
+            // 
+            this.mnuFileExit.Name = "mnuFileExit";
+            this.mnuFileExit.Size = new System.Drawing.Size(180, 22);
+            this.mnuFileExit.Text = "&Exit";
+            this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
+            // 
+            // mnuPatients
+            // 
+            this.mnuPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuPatients.Name = "mnuPatients";
+            this.mnuPatients.Size = new System.Drawing.Size(61, 20);
+            this.mnuPatients.Text = "&Patients";
+            // 
+            // mnuPrescriptions
+            // 
+            this.mnuPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuPrescriptions.Name = "mnuPrescriptions";
+            this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
+            this.mnuPrescriptions.Text = "&Prescriptions";
+            // 
+            // mnuRefills
+            // 
+            this.mnuRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.mnuRefills.Name = "mnuRefills";
+            this.mnuRefills.Size = new System.Drawing.Size(50, 20);
+            this.mnuRefills.Text = "&Refills";
+            // 
+            // mnuFileHome
+            // 
+            this.mnuFileHome.Name = "mnuFileHome";
+            this.mnuFileHome.Size = new System.Drawing.Size(180, 22);
+            this.mnuFileHome.Text = "&Home";
+            // 
             // frmPatients
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -304,6 +372,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSetBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xYZINCDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource)).EndInit();
+            this.mnuHome.ResumeLayout(false);
+            this.mnuHome.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -339,5 +409,12 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTSTATEDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTSTREETDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn pATIENTZIPDataGridViewTextBoxColumn;
+        private System.Windows.Forms.MenuStrip mnuHome;
+        private System.Windows.Forms.ToolStripMenuItem mnuFile;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileExit;
+        private System.Windows.Forms.ToolStripMenuItem mnuPatients;
+        private System.Windows.Forms.ToolStripMenuItem mnuPrescriptions;
+        private System.Windows.Forms.ToolStripMenuItem mnuRefills;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileHome;
     }
 }

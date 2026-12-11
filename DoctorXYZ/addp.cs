@@ -17,9 +17,44 @@ namespace DoctorXYZ
         public addp()
         {
             InitializeComponent();
-
+            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
         }
 
+        private void NavigateTo(Form form)
+        {
+            form.Show();
+            Close();
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmHome());
+        }
+
+        private void mnuFileExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void mnuPatients_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPatients());
+        }
+
+        private void mnuPrescriptions_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPrescriptions());
+        }
+
+        private void mnuRefills_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new Form2());
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
 
         public int AddPrescription(
         string prescriptionID,
@@ -33,7 +68,7 @@ namespace DoctorXYZ
         string mgPerCapsule)
         {
             using (SqlConnection conn = new SqlConnection(
-                ConfigurationManager.ConnectionStrings["FinalDatabasev1"].ConnectionString))
+                ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
             {
                 using (SqlCommand cmd = new SqlCommand("ADD_PRESCRIPTION", conn))
                 {
@@ -72,6 +107,16 @@ namespace DoctorXYZ
 
         private void btnadd_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtPrescriptionID.Text) ||
+                string.IsNullOrWhiteSpace(txtPatientID.Text) ||
+                string.IsNullOrWhiteSpace(txtPrescriptionName.Text) ||
+                string.IsNullOrWhiteSpace(cmbConsumptionMethod.Text))
+            {
+                MessageBox.Show("Enter a prescription ID, patient ID, prescription name, and intake method.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             string prescriptionID = txtPrescriptionID.Text;
             string patientID = txtPatientID.Text;
             string prescriptionName = txtPrescriptionName.Text;
@@ -118,6 +163,16 @@ namespace DoctorXYZ
             {
                 MessageBox.Show("Error: " + ex.Message);
             }
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

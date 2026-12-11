@@ -24,6 +24,7 @@ namespace DoctorXYZ
         public EditPatient()
         {
             InitializeComponent();
+            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
 
             SetPlaceholder(txtPatientID, "Enter Patient ID");
             SetPlaceholder(txtFirstName, "First Name");
@@ -38,9 +39,37 @@ namespace DoctorXYZ
             SetPlaceholder(txtStreet, "Street");
             SetPlaceholder(txtCity, "City");
             SetPlaceholder(txtZipCode, "Zip Code");
+        }
 
+        private void NavigateTo(Form form)
+        {
+            form.Show();
+            Close();
+        }
 
+        private void mnuFileHome_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmHome());
+        }
 
+        private void mnuFileExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void mnuPatients_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPatients());
+        }
+
+        private void mnuPrescriptions_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPrescriptions());
+        }
+
+        private void mnuRefills_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new Form2());
         }
 
         private void SetPlaceholder(TextBox textBox, string placeholder)
@@ -75,6 +104,21 @@ namespace DoctorXYZ
         private void txtZipCode_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void SelectState(string state)
+        {
+            foreach (KeyValuePair<string, string> option in UsStates.Options)
+            {
+                if (string.Equals(option.Key, state, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(option.Value, state, StringComparison.OrdinalIgnoreCase))
+                {
+                    cmbstate.SelectedValue = option.Value;
+                    return;
+                }
+            }
+
+            cmbstate.SelectedIndex = -1;
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -117,7 +161,7 @@ namespace DoctorXYZ
                     txtCity.Text = reader["PATIENT_CITY"].ToString();
 
                     cmbGender.Text = reader["PATIENT_GENDER"].ToString().Trim();
-                    cmbstate.Text = reader["PATIENT_STATE"].ToString().Trim();
+                    SelectState(reader["PATIENT_STATE"].ToString().Trim());
 
                     txtZipCode.Text = reader["PATIENT_ZIP"].ToString();
 
@@ -151,6 +195,11 @@ namespace DoctorXYZ
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            try
+            { 
+
+
+
             string connectionString = ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(connectionString))
@@ -172,7 +221,7 @@ namespace DoctorXYZ
                     cmd.Parameters.AddWithValue("@PATIENT_ACCOUNT_BALANCE", decimal.Parse(txtAccBal.Text));
                     cmd.Parameters.AddWithValue("@INSURANCE_PROVIDER", txtInsurance.Text);
                     cmd.Parameters.AddWithValue("@PATIENT_CITY", txtCity.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_STATE", cmbstate.Text);
+                    cmd.Parameters.AddWithValue("@PATIENT_STATE", Convert.ToString(cmbstate.SelectedValue));
                     cmd.Parameters.AddWithValue("@PATIENT_STREET", txtStreet.Text);
                     cmd.Parameters.AddWithValue("@PATIENT_ZIP", txtZipCode.Text);
 
@@ -189,6 +238,12 @@ namespace DoctorXYZ
                         MessageBox.Show("No patient was updated. Check the Patient ID.");
                     }
                 }
+            }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("You have entered invalid data. Please check your entries.");
+
             }
         }
 
@@ -208,7 +263,7 @@ namespace DoctorXYZ
 
             if (result == DialogResult.Yes)
             {
-                string connectionString = ConfigurationManager.ConnectionStrings["ConnString"].ConnectionString;
+                string connectionString = ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
 
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {

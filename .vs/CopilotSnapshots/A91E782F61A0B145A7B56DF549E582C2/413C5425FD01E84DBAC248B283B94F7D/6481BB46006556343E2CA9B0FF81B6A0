@@ -1,0 +1,514 @@
+﻿namespace DoctorXYZ
+{
+    partial class EditDoctor
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null)
+            {
+                components.Dispose();
+            }
+
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditDoctor));
+            this.mnuHome = new System.Windows.Forms.MenuStrip();
+            this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileHome = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtDoctorID = new System.Windows.Forms.TextBox();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.dtpDOB = new System.Windows.Forms.DateTimePicker();
+            this.cmbGender = new System.Windows.Forms.ComboBox();
+            this.cmbState = new System.Windows.Forms.ComboBox();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.txtFirstName = new System.Windows.Forms.TextBox();
+            this.txtMiddleName = new System.Windows.Forms.TextBox();
+            this.txtLastName = new System.Windows.Forms.TextBox();
+            this.txtCellPhone = new System.Windows.Forms.TextBox();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.txtSalary = new System.Windows.Forms.TextBox();
+            this.txtSpecialty = new System.Windows.Forms.TextBox();
+            this.txtStreet = new System.Windows.Forms.TextBox();
+            this.txtCity = new System.Windows.Forms.TextBox();
+            this.txtZip = new System.Windows.Forms.TextBox();
+            this.mnuHome.SuspendLayout();
+            this.mnuContext.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // mnuHome
+            // 
+            this.mnuHome.BackColor = System.Drawing.Color.Indigo;
+            this.mnuHome.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuFile,
+            this.mnuPatients,
+            this.mnuPrescriptions,
+            this.mnuRefills});
+            this.mnuHome.Location = new System.Drawing.Point(0, 0);
+            this.mnuHome.Name = "mnuHome";
+            this.mnuHome.Size = new System.Drawing.Size(800, 24);
+            this.mnuHome.TabIndex = 0;
+            this.mnuHome.Text = "Navigation menu";
+            // 
+            // mnuFile
+            // 
+            this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuFileHome,
+            this.mnuFileExit});
+            this.mnuFile.ForeColor = System.Drawing.Color.White;
+            this.mnuFile.Name = "mnuFile";
+            this.mnuFile.Size = new System.Drawing.Size(37, 20);
+            this.mnuFile.Text = "&File";
+            // 
+            // mnuFileHome
+            // 
+            this.mnuFileHome.Name = "mnuFileHome";
+            this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
+            this.mnuFileHome.Text = "&Home";
+            // 
+            // mnuFileExit
+            // 
+            this.mnuFileExit.Name = "mnuFileExit";
+            this.mnuFileExit.Size = new System.Drawing.Size(107, 22);
+            this.mnuFileExit.Text = "E&xit";
+            // 
+            // mnuPatients
+            // 
+            this.mnuPatients.ForeColor = System.Drawing.Color.White;
+            this.mnuPatients.Name = "mnuPatients";
+            this.mnuPatients.Size = new System.Drawing.Size(61, 20);
+            this.mnuPatients.Text = "&Patients";
+            // 
+            // mnuPrescriptions
+            // 
+            this.mnuPrescriptions.ForeColor = System.Drawing.Color.White;
+            this.mnuPrescriptions.Name = "mnuPrescriptions";
+            this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
+            this.mnuPrescriptions.Text = "&Prescriptions";
+            // 
+            // mnuRefills
+            // 
+            this.mnuRefills.ForeColor = System.Drawing.Color.White;
+            this.mnuRefills.Name = "mnuRefills";
+            this.mnuRefills.Size = new System.Drawing.Size(50, 20);
+            this.mnuRefills.Text = "&Refills";
+            // 
+            // mnuContext
+            // 
+            this.mnuContext.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuContextExit});
+            this.mnuContext.Name = "mnuContext";
+            this.mnuContext.Size = new System.Drawing.Size(93, 26);
+            // 
+            // mnuContextExit
+            // 
+            this.mnuContextExit.Name = "mnuContextExit";
+            this.mnuContextExit.Size = new System.Drawing.Size(92, 22);
+            this.mnuContextExit.Text = "Exit";
+            this.mnuContextExit.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.Indigo;
+            this.lblTitle.Location = new System.Drawing.Point(28, 36);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(144, 32);
+            this.lblTitle.TabIndex = 1;
+            this.lblTitle.Text = "Edit Doctor";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.BackColor = System.Drawing.Color.White;
+            this.groupBox1.ContextMenuStrip = this.mnuContext;
+            this.groupBox1.Controls.Add(this.txtDoctorID);
+            this.groupBox1.Controls.Add(this.btnSearch);
+            this.groupBox1.Controls.Add(this.dtpDOB);
+            this.groupBox1.Controls.Add(this.cmbGender);
+            this.groupBox1.Controls.Add(this.cmbState);
+            this.groupBox1.Controls.Add(this.btnDelete);
+            this.groupBox1.Controls.Add(this.btnClear);
+            this.groupBox1.Controls.Add(this.btnClose);
+            this.groupBox1.Controls.Add(this.btnSave);
+            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.groupBox1.Location = new System.Drawing.Point(12, 82);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(776, 426);
+            this.groupBox1.TabIndex = 2;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Doctor information";
+            // 
+            // txtDoctorID
+            // 
+            this.txtDoctorID.Location = new System.Drawing.Point(0, 0);
+            this.txtDoctorID.Name = "txtDoctorID";
+            this.txtDoctorID.Size = new System.Drawing.Size(100, 23);
+            this.txtDoctorID.TabIndex = 0;
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.Indigo;
+            this.btnSearch.ContextMenuStrip = this.mnuContext;
+            this.btnSearch.FlatAppearance.BorderColor = System.Drawing.Color.Indigo;
+            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSearch.ForeColor = System.Drawing.Color.White;
+            this.btnSearch.Location = new System.Drawing.Point(570, 48);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(92, 30);
+            this.btnSearch.TabIndex = 2;
+            this.btnSearch.Text = "Search";
+            this.btnSearch.UseVisualStyleBackColor = false;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            // 
+            // dtpDOB
+            // 
+            this.dtpDOB.ContextMenuStrip = this.mnuContext;
+            this.dtpDOB.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDOB.Location = new System.Drawing.Point(16, 184);
+            this.dtpDOB.Name = "dtpDOB";
+            this.dtpDOB.Size = new System.Drawing.Size(220, 23);
+            this.dtpDOB.TabIndex = 3;
+            // 
+            // cmbGender
+            // 
+            this.cmbGender.ContextMenuStrip = this.mnuContext;
+            this.cmbGender.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbGender.Items.AddRange(new object[] {
+            "Male",
+            "Female",
+            "Other"});
+            this.cmbGender.Location = new System.Drawing.Point(512, 248);
+            this.cmbGender.Name = "cmbGender";
+            this.cmbGender.Size = new System.Drawing.Size(220, 23);
+            this.cmbGender.TabIndex = 10;
+            // 
+            // cmbState
+            // 
+            this.cmbState.ContextMenuStrip = this.mnuContext;
+            this.cmbState.DataSource = new System.Collections.Generic.KeyValuePair<string, string>[] {
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource1"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource2"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource3"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource4"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource5"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource6"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource7"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource8"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource9"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource10"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource11"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource12"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource13"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource14"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource15"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource16"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource17"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource18"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource19"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource20"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource21"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource22"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource23"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource24"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource25"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource26"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource27"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource28"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource29"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource30"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource31"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource32"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource33"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource34"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource35"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource36"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource37"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource38"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource39"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource40"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource41"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource42"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource43"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource44"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource45"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource46"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource47"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource48"))),
+        ((System.Collections.Generic.KeyValuePair<string, string>)(resources.GetObject("cmbState.DataSource49")))};
+            this.cmbState.DisplayMember = "Key";
+            this.cmbState.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbState.FormattingEnabled = true;
+            this.cmbState.Items.AddRange(new object[] {
+            ((object)(resources.GetObject("cmbState.Items"))),
+            ((object)(resources.GetObject("cmbState.Items1"))),
+            ((object)(resources.GetObject("cmbState.Items2"))),
+            ((object)(resources.GetObject("cmbState.Items3"))),
+            ((object)(resources.GetObject("cmbState.Items4"))),
+            ((object)(resources.GetObject("cmbState.Items5"))),
+            ((object)(resources.GetObject("cmbState.Items6"))),
+            ((object)(resources.GetObject("cmbState.Items7"))),
+            ((object)(resources.GetObject("cmbState.Items8"))),
+            ((object)(resources.GetObject("cmbState.Items9"))),
+            ((object)(resources.GetObject("cmbState.Items10"))),
+            ((object)(resources.GetObject("cmbState.Items11"))),
+            ((object)(resources.GetObject("cmbState.Items12"))),
+            ((object)(resources.GetObject("cmbState.Items13"))),
+            ((object)(resources.GetObject("cmbState.Items14"))),
+            ((object)(resources.GetObject("cmbState.Items15"))),
+            ((object)(resources.GetObject("cmbState.Items16"))),
+            ((object)(resources.GetObject("cmbState.Items17"))),
+            ((object)(resources.GetObject("cmbState.Items18"))),
+            ((object)(resources.GetObject("cmbState.Items19"))),
+            ((object)(resources.GetObject("cmbState.Items20"))),
+            ((object)(resources.GetObject("cmbState.Items21"))),
+            ((object)(resources.GetObject("cmbState.Items22"))),
+            ((object)(resources.GetObject("cmbState.Items23"))),
+            ((object)(resources.GetObject("cmbState.Items24"))),
+            ((object)(resources.GetObject("cmbState.Items25"))),
+            ((object)(resources.GetObject("cmbState.Items26"))),
+            ((object)(resources.GetObject("cmbState.Items27"))),
+            ((object)(resources.GetObject("cmbState.Items28"))),
+            ((object)(resources.GetObject("cmbState.Items29"))),
+            ((object)(resources.GetObject("cmbState.Items30"))),
+            ((object)(resources.GetObject("cmbState.Items31"))),
+            ((object)(resources.GetObject("cmbState.Items32"))),
+            ((object)(resources.GetObject("cmbState.Items33"))),
+            ((object)(resources.GetObject("cmbState.Items34"))),
+            ((object)(resources.GetObject("cmbState.Items35"))),
+            ((object)(resources.GetObject("cmbState.Items36"))),
+            ((object)(resources.GetObject("cmbState.Items37"))),
+            ((object)(resources.GetObject("cmbState.Items38"))),
+            ((object)(resources.GetObject("cmbState.Items39"))),
+            ((object)(resources.GetObject("cmbState.Items40"))),
+            ((object)(resources.GetObject("cmbState.Items41"))),
+            ((object)(resources.GetObject("cmbState.Items42"))),
+            ((object)(resources.GetObject("cmbState.Items43"))),
+            ((object)(resources.GetObject("cmbState.Items44"))),
+            ((object)(resources.GetObject("cmbState.Items45"))),
+            ((object)(resources.GetObject("cmbState.Items46"))),
+            ((object)(resources.GetObject("cmbState.Items47"))),
+            ((object)(resources.GetObject("cmbState.Items48"))),
+            ((object)(resources.GetObject("cmbState.Items49")))});
+            this.cmbState.Location = new System.Drawing.Point(388, 312);
+            this.cmbState.Name = "cmbState";
+            this.cmbState.Size = new System.Drawing.Size(170, 23);
+            this.cmbState.TabIndex = 13;
+            this.cmbState.ValueMember = "Value";
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.Location = new System.Drawing.Point(0, 0);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(75, 23);
+            this.btnDelete.TabIndex = 14;
+            // 
+            // btnClear
+            // 
+            this.btnClear.Location = new System.Drawing.Point(0, 0);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(75, 23);
+            this.btnClear.TabIndex = 15;
+            // 
+            // btnClose
+            // 
+            this.btnClose.Location = new System.Drawing.Point(0, 0);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(75, 23);
+            this.btnClose.TabIndex = 16;
+            // 
+            // btnSave
+            // 
+            this.btnSave.Location = new System.Drawing.Point(0, 0);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(75, 23);
+            this.btnSave.TabIndex = 17;
+            // 
+            // txtFirstName
+            // 
+            this.txtFirstName.Location = new System.Drawing.Point(0, 0);
+            this.txtFirstName.Name = "txtFirstName";
+            this.txtFirstName.Size = new System.Drawing.Size(100, 20);
+            this.txtFirstName.TabIndex = 0;
+            // 
+            // txtMiddleName
+            // 
+            this.txtMiddleName.Location = new System.Drawing.Point(0, 0);
+            this.txtMiddleName.Name = "txtMiddleName";
+            this.txtMiddleName.Size = new System.Drawing.Size(100, 20);
+            this.txtMiddleName.TabIndex = 0;
+            // 
+            // txtLastName
+            // 
+            this.txtLastName.Location = new System.Drawing.Point(0, 0);
+            this.txtLastName.Name = "txtLastName";
+            this.txtLastName.Size = new System.Drawing.Size(100, 20);
+            this.txtLastName.TabIndex = 0;
+            // 
+            // txtCellPhone
+            // 
+            this.txtCellPhone.Location = new System.Drawing.Point(0, 0);
+            this.txtCellPhone.Name = "txtCellPhone";
+            this.txtCellPhone.Size = new System.Drawing.Size(100, 20);
+            this.txtCellPhone.TabIndex = 0;
+            // 
+            // txtEmail
+            // 
+            this.txtEmail.Location = new System.Drawing.Point(0, 0);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(100, 20);
+            this.txtEmail.TabIndex = 0;
+            // 
+            // txtSalary
+            // 
+            this.txtSalary.Location = new System.Drawing.Point(0, 0);
+            this.txtSalary.Name = "txtSalary";
+            this.txtSalary.Size = new System.Drawing.Size(100, 20);
+            this.txtSalary.TabIndex = 0;
+            // 
+            // txtSpecialty
+            // 
+            this.txtSpecialty.Location = new System.Drawing.Point(0, 0);
+            this.txtSpecialty.Name = "txtSpecialty";
+            this.txtSpecialty.Size = new System.Drawing.Size(100, 20);
+            this.txtSpecialty.TabIndex = 0;
+            // 
+            // txtStreet
+            // 
+            this.txtStreet.Location = new System.Drawing.Point(0, 0);
+            this.txtStreet.Name = "txtStreet";
+            this.txtStreet.Size = new System.Drawing.Size(100, 20);
+            this.txtStreet.TabIndex = 0;
+            // 
+            // txtCity
+            // 
+            this.txtCity.Location = new System.Drawing.Point(0, 0);
+            this.txtCity.Name = "txtCity";
+            this.txtCity.Size = new System.Drawing.Size(100, 20);
+            this.txtCity.TabIndex = 0;
+            // 
+            // txtZip
+            // 
+            this.txtZip.Location = new System.Drawing.Point(0, 0);
+            this.txtZip.Name = "txtZip";
+            this.txtZip.Size = new System.Drawing.Size(100, 20);
+            this.txtZip.TabIndex = 0;
+            // 
+            // EditDoctor
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
+            this.ClientSize = new System.Drawing.Size(800, 530);
+            this.ContextMenuStrip = this.mnuContext;
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.mnuHome);
+            this.Controls.Add(this.groupBox1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MainMenuStrip = this.mnuHome;
+            this.MaximizeBox = false;
+            this.Name = "EditDoctor";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Edit Doctor";
+            this.mnuHome.ResumeLayout(false);
+            this.mnuHome.PerformLayout();
+            this.mnuContext.ResumeLayout(false);
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        private void AddLabel(string text, int x, int y, int width, int height, bool bold)
+        {
+            System.Windows.Forms.Label label = new System.Windows.Forms.Label();
+            label.AutoSize = false;
+            label.ContextMenuStrip = this.mnuContext;
+            label.Font = new System.Drawing.Font("Segoe UI", 9F, bold ? System.Drawing.FontStyle.Bold : System.Drawing.FontStyle.Regular);
+            label.Location = new System.Drawing.Point(x, y);
+            label.Name = "lbl" + text.Replace(" ", string.Empty);
+            label.Size = new System.Drawing.Size(width, height);
+            label.Text = text;
+            this.groupBox1.Controls.Add(label);
+        }
+
+        private void ConfigureTextBox(System.Windows.Forms.TextBox textBox, string name, int x, int y, int width, int height, int maxLength)
+        {
+            textBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            textBox.ContextMenuStrip = this.mnuContext;
+            textBox.Location = new System.Drawing.Point(x, y);
+            textBox.MaxLength = maxLength;
+            textBox.Name = name;
+            textBox.Size = new System.Drawing.Size(width, height);
+            textBox.TabIndex = this.groupBox1.Controls.Count;
+            this.groupBox1.Controls.Add(textBox);
+        }
+
+        private void ConfigureButton(System.Windows.Forms.Button button, string name, string text, int x, int y, int width, System.Drawing.Color color, System.EventHandler clickHandler)
+        {
+            button.BackColor = color;
+            button.ContextMenuStrip = this.mnuContext;
+            button.FlatAppearance.BorderColor = color;
+            button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            button.ForeColor = System.Drawing.Color.White;
+            button.Location = new System.Drawing.Point(x, y);
+            button.Name = name;
+            button.Size = new System.Drawing.Size(width, 32);
+            button.TabIndex = this.groupBox1.Controls.Count;
+            button.Text = text;
+            button.UseVisualStyleBackColor = false;
+            button.Click += clickHandler;
+        }
+
+        private System.Windows.Forms.MenuStrip mnuHome;
+        private System.Windows.Forms.ToolStripMenuItem mnuFile;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileHome;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileExit;
+        private System.Windows.Forms.ToolStripMenuItem mnuPatients;
+        private System.Windows.Forms.ToolStripMenuItem mnuPrescriptions;
+        private System.Windows.Forms.ToolStripMenuItem mnuRefills;
+        private System.Windows.Forms.ContextMenuStrip mnuContext;
+        private System.Windows.Forms.ToolStripMenuItem mnuContextExit;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox txtDoctorID;
+        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.TextBox txtFirstName;
+        private System.Windows.Forms.TextBox txtMiddleName;
+        private System.Windows.Forms.TextBox txtLastName;
+        private System.Windows.Forms.DateTimePicker dtpDOB;
+        private System.Windows.Forms.TextBox txtCellPhone;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.TextBox txtSalary;
+        private System.Windows.Forms.TextBox txtSpecialty;
+        private System.Windows.Forms.ComboBox cmbGender;
+        private System.Windows.Forms.TextBox txtStreet;
+        private System.Windows.Forms.TextBox txtCity;
+        private System.Windows.Forms.ComboBox cmbState;
+        private System.Windows.Forms.TextBox txtZip;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnSave;
+    }
+}

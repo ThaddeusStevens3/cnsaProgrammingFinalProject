@@ -53,6 +53,12 @@
     <Compile Include="addp.Designer.cs">
       <DependentUpon>addp.cs</DependentUpon>
     </Compile>
+    <Compile Include="EditDoctor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditDoctor.Designer.cs">
+      <DependentUpon>EditDoctor.cs</DependentUpon>
+    </Compile>
     <Compile Include="EditPatient.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -68,6 +74,12 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>FinalDatabaseV1DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="frmPhys.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPhys.Designer.cs">
+      <DependentUpon>frmPhys.cs</DependentUpon>
     </Compile>
     <Compile Include="frmRefills.cs">
       <SubType>Form</SubType>
@@ -115,8 +127,14 @@
     <EmbeddedResource Include="addp.resx">
       <DependentUpon>addp.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="EditDoctor.resx">
+      <DependentUpon>EditDoctor.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EditPatient.resx">
       <DependentUpon>EditPatient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPhys.resx">
+      <DependentUpon>frmPhys.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmRefills.resx">
       <DependentUpon>frmRefills.cs</DependentUpon>

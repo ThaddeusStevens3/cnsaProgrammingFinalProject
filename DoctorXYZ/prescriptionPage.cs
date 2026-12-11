@@ -15,6 +15,7 @@ namespace DoctorXYZ
         public frmPrescriptions()
         {
             InitializeComponent();
+            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
             StyleDataGridView();
         }
 
@@ -98,5 +99,27 @@ namespace DoctorXYZ
             dataGridView1.AllowUserToResizeRows = false;
         }
 
+        private void mnuFileExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void mnuPatients_Click(object sender, EventArgs e)
+        {
+            (new frmPatients()).Show();
+            this.Hide();
+        }
+
+        private void mnuPrescriptions_Click(object sender, EventArgs e)
+        {
+            (new frmPrescriptions()).Show();
+            this.Hide();
+        }
+
+        private void mnuRefills_Click(object sender, EventArgs e)
+        {
+            (new Form2()).Show();
+            this.Hide();
+        }
     }
 }
