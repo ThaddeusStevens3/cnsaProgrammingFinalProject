@@ -1,0 +1,253 @@
+﻿using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class editp : Form
+    {
+        private bool prescriptionLoaded;
+
+        public editp()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string prescriptionId = txtPrescriptionID.Text.Trim();
+            if (string.IsNullOrWhiteSpace(prescriptionId))
+            {
+                MessageBox.Show("Enter a prescription ID to search.", "Prescription ID required",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrescriptionID.Focus();
+                return;
+            }
+
+            ClearDetails();
+            txtPrescriptionID.Text = prescriptionId;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand(
+                    "SELECT PATIENT_ID, PRESCRIPTION_NAME, CONSUMPTION_METHOD, REFILL_NUMBER, " +
+                    "PRESCRIPTION_DATE, COST, CAPSULE_COUNT, mg_PER_CAPSULE " +
+                    "FROM dbo.PRESCRIPTION WHERE PRESCRIPTION_ID = @PRESCRIPTION_ID", connection))
+                {
+                    command.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value = prescriptionId;
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (!reader.Read())
+                        {
+                            MessageBox.Show("Prescription not found.", "Search",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            return;
+                        }
+
+                        txtPatientID.Text = ReadValue(reader, "PATIENT_ID");
+                        txtPrescriptionName.Text = ReadValue(reader, "PRESCRIPTION_NAME");
+                        cmbConsumptionMethod.Text = ReadValue(reader, "CONSUMPTION_METHOD");
+                        txtRefillNumber.Text = ReadValue(reader, "REFILL_NUMBER");
+                        dtpPrescriptionDate.Value = Convert.ToDateTime(reader["PRESCRIPTION_DATE"]);
+                        txtCost.Text = ReadValue(reader, "COST");
+                        txtCapsuleCount.Text = ReadValue(reader, "CAPSULE_COUNT");
+                        txtMgPerCapsule.Text = ReadValue(reader, "mg_PER_CAPSULE");
+                    }
+                }
+
+                prescriptionLoaded = true;
+                txtPrescriptionID.ReadOnly = true;
+            }
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException)
+            {
+                MessageBox.Show("Could not load the prescription: " + ex.Message,
+                    "Search error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string ReadValue(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] == DBNull.Value ? string.Empty : Convert.ToString(reader[columnName]);
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!prescriptionLoaded)
+            {
+                MessageBox.Show("Search for a prescription before saving changes.", "Prescription not loaded",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrescriptionID.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPatientID.Text) ||
+                string.IsNullOrWhiteSpace(txtPrescriptionName.Text) ||
+                string.IsNullOrWhiteSpace(cmbConsumptionMethod.Text))
+            {
+                MessageBox.Show("Patient ID, prescription name, and consumption method are required.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand("dbo.EDIT_PRESCRIPTION", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value = txtPrescriptionID.Text.Trim();
+                    command.Parameters.Add("@PATIENT_ID", SqlDbType.VarChar, 7).Value = txtPatientID.Text.Trim();
+                    command.Parameters.Add("@PRESCRIPTION_NAME", SqlDbType.VarChar, 25).Value = txtPrescriptionName.Text.Trim();
+                    command.Parameters.Add("@CONSUMPTION_METHOD", SqlDbType.VarChar, 25).Value = cmbConsumptionMethod.Text.Trim();
+                    command.Parameters.Add("@REFILL_NUMBER", SqlDbType.VarChar, 25).Value =
+                        string.IsNullOrWhiteSpace(txtRefillNumber.Text) ? (object)DBNull.Value : txtRefillNumber.Text.Trim();
+                    command.Parameters.Add("@PRESCRIPTION_DATE", SqlDbType.Date).Value = dtpPrescriptionDate.Value.Date;
+                    command.Parameters.Add("@COST", SqlDbType.VarChar, 10).Value =
+                        string.IsNullOrWhiteSpace(txtCost.Text) ? (object)DBNull.Value : txtCost.Text.Trim();
+                    command.Parameters.Add("@CAPSULE_COUNT", SqlDbType.VarChar, 10).Value =
+                        string.IsNullOrWhiteSpace(txtCapsuleCount.Text) ? (object)DBNull.Value : txtCapsuleCount.Text.Trim();
+                    command.Parameters.Add("@mg_PER_CAPSULE", SqlDbType.VarChar, 10).Value =
+                        string.IsNullOrWhiteSpace(txtMgPerCapsule.Text) ? (object)DBNull.Value : txtMgPerCapsule.Text.Trim();
+
+                    connection.Open();
+                    if (command.ExecuteNonQuery() == 0)
+                    {
+                        MessageBox.Show("No prescription was updated.", "Prescription not found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                }
+
+                frmPrescriptions prescriptionPage = Application.OpenForms["frmPrescriptions"] as frmPrescriptions;
+                if (prescriptionPage != null)
+                {
+                    try
+                    {
+                        prescriptionPage.RefreshGrid1();
+                    }
+                    catch (SqlException ex)
+                    {
+                        MessageBox.Show("Prescription updated, but the list could not be refreshed: " + ex.Message,
+                            "Refresh failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+
+                MessageBox.Show("Prescription updated successfully.", "Prescription updated",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException)
+            {
+                SqlException sqlError = ex as SqlException;
+                string message = sqlError != null && sqlError.Number == 547
+                    ? "The Patient ID does not match an existing patient."
+                    : "The prescription could not be updated: " + ex.Message;
+                MessageBox.Show(message, "Update error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void AddOptionalParameter(SqlCommand command, string name, int size, string value)
+        {
+            command.Parameters.Add(name, SqlDbType.VarChar, size).Value =
+                string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (!prescriptionLoaded)
+            {
+                MessageBox.Show("Search for a prescription before deleting it.", "Prescription not loaded",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrescriptionID.Focus();
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this prescription?",
+                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand("dbo.DELETE_PRESCRIPTION", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value =
+                        txtPrescriptionID.Text.Trim();
+                    connection.Open();
+
+                    if (command.ExecuteNonQuery() == 0)
+                    {
+                        MessageBox.Show("No prescription was deleted.", "Prescription not found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                }
+
+                frmPrescriptions prescriptionPage = Application.OpenForms["frmPrescriptions"] as frmPrescriptions;
+                if (prescriptionPage != null)
+                {
+                    try
+                    {
+                        prescriptionPage.RefreshGrid1();
+                    }
+                    catch (SqlException ex)
+                    {
+                        MessageBox.Show("Prescription deleted, but the list could not be refreshed: " + ex.Message,
+                            "Refresh failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ClearDetails();
+                        txtPrescriptionID.Clear();
+                        return;
+                    }
+                }
+
+                MessageBox.Show("Prescription deleted successfully.", "Prescription deleted",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearDetails();
+                txtPrescriptionID.Clear();
+            }
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException)
+            {
+                MessageBox.Show("The prescription could not be deleted: " + ex.Message,
+                    "Delete error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearDetails();
+            txtPrescriptionID.Clear();
+            txtPrescriptionID.ReadOnly = false;
+            txtPrescriptionID.Focus();
+        }
+
+        private void ClearDetails()
+        {
+            prescriptionLoaded = false;
+            txtPrescriptionID.ReadOnly = false;
+            txtPatientID.Clear();
+            txtPrescriptionName.Clear();
+            cmbConsumptionMethod.SelectedIndex = -1;
+            txtRefillNumber.Clear();
+            dtpPrescriptionDate.Value = DateTime.Today;
+            txtCost.Clear();
+            txtCapsuleCount.Clear();
+            txtMgPerCapsule.Clear();
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+    }
+}

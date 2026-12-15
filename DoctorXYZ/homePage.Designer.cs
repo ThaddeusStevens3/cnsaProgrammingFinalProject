@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class frmHome
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
@@ -43,6 +31,7 @@
             this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlHome.SuspendLayout();
@@ -72,7 +61,7 @@
             this.lblTitleHome.BackColor = System.Drawing.Color.Transparent;
             this.lblTitleHome.Font = new System.Drawing.Font("Georgia", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitleHome.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTitleHome.Location = new System.Drawing.Point(230, 33);
+            this.lblTitleHome.Location = new System.Drawing.Point(298, 24);
             this.lblTitleHome.Name = "lblTitleHome";
             this.lblTitleHome.Size = new System.Drawing.Size(235, 56);
             this.lblTitleHome.TabIndex = 0;
@@ -96,8 +85,8 @@
             this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.pictureBox1.Image = global::DoctorXYZ.Properties.Resources.Designer__1_;
-            this.pictureBox1.Location = new System.Drawing.Point(359, 27);
+            this.pictureBox1.Image = global::DoctorXYZ.Properties.Resources.d2;
+            this.pictureBox1.Location = new System.Drawing.Point(198, 49);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(398, 399);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -147,7 +136,8 @@
             this.mnuFile,
             this.mnuPatients,
             this.mnuPrescriptions,
-            this.mnuRefills});
+            this.mnuRefills,
+            this.mnuPhysicians});
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(760, 24);
@@ -177,6 +167,7 @@
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             // 
             // mnuPatients
             // 
@@ -201,6 +192,13 @@
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
             this.mnuRefills.ToolTipText = "Navviate to the Refills Page.";
+            // 
+            // mnuPhysicians
+            // 
+            this.mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            this.mnuPhysicians.Name = "mnuPhysicians";
+            this.mnuPhysicians.Size = new System.Drawing.Size(74, 20);
+            this.mnuPhysicians.Text = "&Physicians";
             // 
             // mnuContext
             // 
@@ -235,7 +233,6 @@
 
         }
 
-        #endregion
 
         private System.Windows.Forms.Panel pnlHome;
         private System.Windows.Forms.Button btnRefills;
@@ -253,5 +250,6 @@
         private System.Windows.Forms.ToolStripMenuItem mnuRefills;
         private System.Windows.Forms.ToolStripMenuItem mnuFileHome;
         private System.Windows.Forms.Button btnPhys;
+        private System.Windows.Forms.ToolStripMenuItem mnuPhysicians;
     }
 }

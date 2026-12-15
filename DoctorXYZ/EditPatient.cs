@@ -24,7 +24,8 @@ namespace DoctorXYZ
         public EditPatient()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
+
+            // these are all of the boxes that show up in the form, they're like, the columns in the DB.
 
             SetPlaceholder(txtPatientID, "Enter Patient ID");
             SetPlaceholder(txtFirstName, "First Name");
@@ -41,15 +42,15 @@ namespace DoctorXYZ
             SetPlaceholder(txtZipCode, "Zip Code");
         }
 
-        private void NavigateTo(Form form)
-        {
-            form.Show();
-            Close();
-        }
+
+
+
+
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            //goes back to our homepage
+            ReturnHome();
         }
 
         private void mnuFileExit_Click(object sender, EventArgs e)
@@ -59,19 +60,26 @@ namespace DoctorXYZ
 
         private void mnuPatients_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPatients());
+            new frmPatients().Show();
+            Close();
         }
 
         private void mnuPrescriptions_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPrescriptions());
+            new frmPrescriptions().Show();
+            Close();
         }
 
         private void mnuRefills_Click(object sender, EventArgs e)
         {
-            NavigateTo(new Form2());
+            new Form2().Show();
+            Close();
         }
 
+
+
+        //Color time, its time for colors.
+        // -michael
         private void SetPlaceholder(TextBox textBox, string placeholder)
         {
             textBox.Text = placeholder;
@@ -108,12 +116,12 @@ namespace DoctorXYZ
 
         private void SelectState(string state)
         {
-            foreach (KeyValuePair<string, string> option in UsStates.Options)
+            foreach (KeyValuePair<string, string> option in cmbstate.Items)
             {
                 if (string.Equals(option.Key, state, StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(option.Value, state, StringComparison.OrdinalIgnoreCase))
                 {
-                    cmbstate.SelectedValue = option.Value;
+                    cmbstate.SelectedItem = option;
                     return;
                 }
             }
@@ -123,6 +131,7 @@ namespace DoctorXYZ
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            //connects to DB
             string connectionString =
                 ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
 
@@ -138,6 +147,10 @@ namespace DoctorXYZ
 
                 SqlDataReader reader = cmd.ExecuteReader();
 
+
+
+
+                //conditions and colors
                 if (reader.Read())
                 {
                     txtFirstName.Text = reader["PATIENT_FIRST_NAME"].ToString();
@@ -146,7 +159,7 @@ namespace DoctorXYZ
 
                     dtpDOB.Value = Convert.ToDateTime(reader["DOB"]);
 
-                    // Replace these with your actual control names
+                    
                     txtCellPhone.Text = reader["PATIENT_CELL_PHONE"].ToString();
                     txtHomePhone.Text = reader["PATIENT_HOME_PHONE"].ToString();
                     txtEmail1.Text = reader["PATIENT_EMAIL1"].ToString();
@@ -196,54 +209,58 @@ namespace DoctorXYZ
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
-            { 
-
-
-
-            string connectionString = ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
-
-            using (SqlConnection con = new SqlConnection(connectionString))
             {
-                using (SqlCommand cmd = new SqlCommand("dbo.UPDATE_PATIENT", con))
+
+
+
+                string connectionString = ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString;
+
+                using (SqlConnection con = new SqlConnection(connectionString))
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@PATIENT_ID", txtPatientID.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_FIRST_NAME", txtFirstName.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_LAST_NAME", txtLastName.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_MIDDLE_NAME", txtMiddleName.Text);
-                    cmd.Parameters.AddWithValue("@DOB", dtpDOB.Value);
-                    cmd.Parameters.AddWithValue("@PATIENT_CELL_PHONE", txtCellPhone.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_HOME_PHONE", txtHomePhone.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_EMAIL1", txtEmail1.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_EMAIL2", txtEmail2.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_GENDER", cmbGender.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_ACCOUNT_BALANCE", decimal.Parse(txtAccBal.Text));
-                    cmd.Parameters.AddWithValue("@INSURANCE_PROVIDER", txtInsurance.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_CITY", txtCity.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_STATE", Convert.ToString(cmbstate.SelectedValue));
-                    cmd.Parameters.AddWithValue("@PATIENT_STREET", txtStreet.Text);
-                    cmd.Parameters.AddWithValue("@PATIENT_ZIP", txtZipCode.Text);
-
-                    con.Open();
-
-                    int rowsAffected = Convert.ToInt32(cmd.ExecuteScalar());
-
-                    if (rowsAffected > 0)
+                    using (SqlCommand cmd = new SqlCommand("dbo.UPDATE_PATIENT", con))
                     {
-                        MessageBox.Show("Patient information updated successfully!");
-                    }
-                    else
-                    {
-                        MessageBox.Show("No patient was updated. Check the Patient ID.");
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.AddWithValue("@PATIENT_ID", txtPatientID.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_FIRST_NAME", txtFirstName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@PATIENT_LAST_NAME", txtLastName.Text.Trim());
+                        cmd.Parameters.Add("@PATIENT_MIDDLE_NAME", SqlDbType.VarChar, 25).Value =
+                            string.IsNullOrWhiteSpace(txtMiddleName.Text)
+                                ? (object)DBNull.Value
+                                : txtMiddleName.Text.Trim();
+                        cmd.Parameters.AddWithValue("@DOB", dtpDOB.Value);
+                        cmd.Parameters.AddWithValue("@PATIENT_CELL_PHONE", txtCellPhone.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_HOME_PHONE", txtHomePhone.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_EMAIL1", txtEmail1.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_EMAIL2", txtEmail2.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_GENDER", cmbGender.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_ACCOUNT_BALANCE", decimal.Parse(txtAccBal.Text));
+                        cmd.Parameters.AddWithValue("@INSURANCE_PROVIDER", txtInsurance.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_CITY", txtCity.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_STATE", Convert.ToString(cmbstate.SelectedValue));
+                        cmd.Parameters.AddWithValue("@PATIENT_STREET", txtStreet.Text);
+                        cmd.Parameters.AddWithValue("@PATIENT_ZIP", txtZipCode.Text);
+
+                        con.Open();
+
+                        int rowsAffected = Convert.ToInt32(cmd.ExecuteScalar());
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Patient information updated successfully!");
+                        }
+                        else
+                        {
+                            MessageBox.Show("No patient was updated. Check the Patient ID.");
+                        }
                     }
                 }
-            }
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("You have entered invalid data. Please check your entries.");
 
+            }
+            catch (Exception ex) //when (ex is SqlException || ex is InvalidOperationException)
+            {
+                MessageBox.Show("The patient could not be updated: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -255,6 +272,7 @@ namespace DoctorXYZ
                 return;
             }
 
+            //well, we wanted to make sure they really want to delete someone. Saftey first :)
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to delete this patient?",
                 "Confirm Delete",
@@ -312,6 +330,39 @@ namespace DoctorXYZ
         private void groupBox1_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+
+
+
+        //going back home
+        private void ReturnHome()
+        {
+            new frmHome().Show();
+            Hide();
         }
     }
 }

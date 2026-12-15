@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class frmPatients
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
@@ -77,9 +65,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pATIENTBindingSource)).BeginInit();
             this.mnuHome.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // lblTitlePatient
-            // 
             lblTitlePatient.AutoSize = true;
             lblTitlePatient.BackColor = System.Drawing.Color.Transparent;
             lblTitlePatient.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -89,9 +74,6 @@
             lblTitlePatient.TabIndex = 1;
             lblTitlePatient.Text = "Patients";
             lblTitlePatient.Click += new System.EventHandler(this.lblTitlePatient_Click);
-            // 
-            // pnlHome
-            // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
             this.pnlHome.Controls.Add(this.mnuHome);
             this.pnlHome.Controls.Add(this.dataGridView1);
@@ -103,9 +85,6 @@
             this.pnlHome.Name = "pnlHome";
             this.pnlHome.Size = new System.Drawing.Size(776, 426);
             this.pnlHome.TabIndex = 2;
-            // 
-            // dataGridView1
-            // 
             this.dataGridView1.AutoGenerateColumns = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -131,115 +110,58 @@
             this.dataGridView1.Size = new System.Drawing.Size(625, 291);
             this.dataGridView1.TabIndex = 13;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // pATIENTIDDataGridViewTextBoxColumn
-            // 
             this.pATIENTIDDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_ID";
             this.pATIENTIDDataGridViewTextBoxColumn.HeaderText = "PATIENT_ID";
             this.pATIENTIDDataGridViewTextBoxColumn.Name = "pATIENTIDDataGridViewTextBoxColumn";
-            // 
-            // pATIENTFIRSTNAMEDataGridViewTextBoxColumn
-            // 
             this.pATIENTFIRSTNAMEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_FIRST_NAME";
             this.pATIENTFIRSTNAMEDataGridViewTextBoxColumn.HeaderText = "PATIENT_FIRST_NAME";
             this.pATIENTFIRSTNAMEDataGridViewTextBoxColumn.Name = "pATIENTFIRSTNAMEDataGridViewTextBoxColumn";
-            // 
-            // pATIENTLASTNAMEDataGridViewTextBoxColumn
-            // 
             this.pATIENTLASTNAMEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_LAST_NAME";
             this.pATIENTLASTNAMEDataGridViewTextBoxColumn.HeaderText = "PATIENT_LAST_NAME";
             this.pATIENTLASTNAMEDataGridViewTextBoxColumn.Name = "pATIENTLASTNAMEDataGridViewTextBoxColumn";
-            // 
-            // pATIENTMIDDLENAMEDataGridViewTextBoxColumn
-            // 
             this.pATIENTMIDDLENAMEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_MIDDLE_NAME";
             this.pATIENTMIDDLENAMEDataGridViewTextBoxColumn.HeaderText = "PATIENT_MIDDLE_NAME";
             this.pATIENTMIDDLENAMEDataGridViewTextBoxColumn.Name = "pATIENTMIDDLENAMEDataGridViewTextBoxColumn";
-            // 
-            // dOBDataGridViewTextBoxColumn
-            // 
             this.dOBDataGridViewTextBoxColumn.DataPropertyName = "DOB";
             this.dOBDataGridViewTextBoxColumn.HeaderText = "DOB";
             this.dOBDataGridViewTextBoxColumn.Name = "dOBDataGridViewTextBoxColumn";
-            // 
-            // pATIENTCELLPHONEDataGridViewTextBoxColumn
-            // 
             this.pATIENTCELLPHONEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_CELL_PHONE";
             this.pATIENTCELLPHONEDataGridViewTextBoxColumn.HeaderText = "PATIENT_CELL_PHONE";
             this.pATIENTCELLPHONEDataGridViewTextBoxColumn.Name = "pATIENTCELLPHONEDataGridViewTextBoxColumn";
-            // 
-            // pATIENTHOMEPHONEDataGridViewTextBoxColumn
-            // 
             this.pATIENTHOMEPHONEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_HOME_PHONE";
             this.pATIENTHOMEPHONEDataGridViewTextBoxColumn.HeaderText = "PATIENT_HOME_PHONE";
             this.pATIENTHOMEPHONEDataGridViewTextBoxColumn.Name = "pATIENTHOMEPHONEDataGridViewTextBoxColumn";
-            // 
-            // pATIENTEMAIL1DataGridViewTextBoxColumn
-            // 
             this.pATIENTEMAIL1DataGridViewTextBoxColumn.DataPropertyName = "PATIENT_EMAIL1";
             this.pATIENTEMAIL1DataGridViewTextBoxColumn.HeaderText = "PATIENT_EMAIL1";
             this.pATIENTEMAIL1DataGridViewTextBoxColumn.Name = "pATIENTEMAIL1DataGridViewTextBoxColumn";
-            // 
-            // pATIENTEMAIL2DataGridViewTextBoxColumn
-            // 
             this.pATIENTEMAIL2DataGridViewTextBoxColumn.DataPropertyName = "PATIENT_EMAIL2";
             this.pATIENTEMAIL2DataGridViewTextBoxColumn.HeaderText = "PATIENT_EMAIL2";
             this.pATIENTEMAIL2DataGridViewTextBoxColumn.Name = "pATIENTEMAIL2DataGridViewTextBoxColumn";
-            // 
-            // pATIENTGENDERDataGridViewTextBoxColumn
-            // 
             this.pATIENTGENDERDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_GENDER";
             this.pATIENTGENDERDataGridViewTextBoxColumn.HeaderText = "PATIENT_GENDER";
             this.pATIENTGENDERDataGridViewTextBoxColumn.Name = "pATIENTGENDERDataGridViewTextBoxColumn";
-            // 
-            // pATIENTACCOUNTBALANCEDataGridViewTextBoxColumn
-            // 
             this.pATIENTACCOUNTBALANCEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_ACCOUNT_BALANCE";
             this.pATIENTACCOUNTBALANCEDataGridViewTextBoxColumn.HeaderText = "PATIENT_ACCOUNT_BALANCE";
             this.pATIENTACCOUNTBALANCEDataGridViewTextBoxColumn.Name = "pATIENTACCOUNTBALANCEDataGridViewTextBoxColumn";
-            // 
-            // iNSURANCEPROVIDERDataGridViewTextBoxColumn
-            // 
             this.iNSURANCEPROVIDERDataGridViewTextBoxColumn.DataPropertyName = "INSURANCE_PROVIDER";
             this.iNSURANCEPROVIDERDataGridViewTextBoxColumn.HeaderText = "INSURANCE_PROVIDER";
             this.iNSURANCEPROVIDERDataGridViewTextBoxColumn.Name = "iNSURANCEPROVIDERDataGridViewTextBoxColumn";
-            // 
-            // pATIENTCITYDataGridViewTextBoxColumn
-            // 
             this.pATIENTCITYDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_CITY";
             this.pATIENTCITYDataGridViewTextBoxColumn.HeaderText = "PATIENT_CITY";
             this.pATIENTCITYDataGridViewTextBoxColumn.Name = "pATIENTCITYDataGridViewTextBoxColumn";
-            // 
-            // pATIENTSTATEDataGridViewTextBoxColumn
-            // 
             this.pATIENTSTATEDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_STATE";
             this.pATIENTSTATEDataGridViewTextBoxColumn.HeaderText = "PATIENT_STATE";
             this.pATIENTSTATEDataGridViewTextBoxColumn.Name = "pATIENTSTATEDataGridViewTextBoxColumn";
-            // 
-            // pATIENTSTREETDataGridViewTextBoxColumn
-            // 
             this.pATIENTSTREETDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_STREET";
             this.pATIENTSTREETDataGridViewTextBoxColumn.HeaderText = "PATIENT_STREET";
             this.pATIENTSTREETDataGridViewTextBoxColumn.Name = "pATIENTSTREETDataGridViewTextBoxColumn";
-            // 
-            // pATIENTZIPDataGridViewTextBoxColumn
-            // 
             this.pATIENTZIPDataGridViewTextBoxColumn.DataPropertyName = "PATIENT_ZIP";
             this.pATIENTZIPDataGridViewTextBoxColumn.HeaderText = "PATIENT_ZIP";
             this.pATIENTZIPDataGridViewTextBoxColumn.Name = "pATIENTZIPDataGridViewTextBoxColumn";
-            // 
-            // pATIENTBindingSource2
-            // 
             this.pATIENTBindingSource2.DataMember = "PATIENT";
             this.pATIENTBindingSource2.DataSource = this.finalDatabaseV1DataSet;
-            // 
-            // finalDatabaseV1DataSet
-            // 
             this.finalDatabaseV1DataSet.DataSetName = "FinalDatabaseV1DataSet";
             this.finalDatabaseV1DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // btnHomePatient
-            // 
             this.btnHomePatient.Location = new System.Drawing.Point(684, 387);
             this.btnHomePatient.Name = "btnHomePatient";
             this.btnHomePatient.Size = new System.Drawing.Size(75, 23);
@@ -247,9 +169,6 @@
             this.btnHomePatient.Text = "Home";
             this.btnHomePatient.UseVisualStyleBackColor = true;
             this.btnHomePatient.Click += new System.EventHandler(this.btnHomePatient_Click);
-            // 
-            // btnEditPatient
-            // 
             this.btnEditPatient.Location = new System.Drawing.Point(141, 374);
             this.btnEditPatient.Name = "btnEditPatient";
             this.btnEditPatient.Size = new System.Drawing.Size(75, 49);
@@ -257,9 +176,6 @@
             this.btnEditPatient.Text = "Edit Patient";
             this.btnEditPatient.UseVisualStyleBackColor = true;
             this.btnEditPatient.Click += new System.EventHandler(this.btnEditPatient_Click);
-            // 
-            // btnAddPatient
-            // 
             this.btnAddPatient.Location = new System.Drawing.Point(50, 374);
             this.btnAddPatient.Name = "btnAddPatient";
             this.btnAddPatient.Size = new System.Drawing.Size(75, 49);
@@ -267,51 +183,46 @@
             this.btnAddPatient.Text = "Add Patient";
             this.btnAddPatient.UseVisualStyleBackColor = true;
             this.btnAddPatient.Click += new System.EventHandler(this.btnAddPatient_Click);
-            // 
-            // pATIENTBindingSource1
-            // 
             this.pATIENTBindingSource1.DataMember = "PATIENT";
             this.pATIENTBindingSource1.DataSource = this.xYZINCDataSetBindingSource;
-            // 
-            // xYZINCDataSetBindingSource
-            // 
             this.xYZINCDataSetBindingSource.DataSource = this.xYZINCDataSet;
             this.xYZINCDataSetBindingSource.Position = 0;
-            // 
-            // xYZINCDataSet
-            // 
             this.xYZINCDataSet.DataSetName = "XYZINCDataSet";
             this.xYZINCDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // pATIENTBindingSource
-            // 
             this.pATIENTBindingSource.DataMember = "PATIENT";
             this.pATIENTBindingSource.DataSource = this.xYZINCDataSet;
-            // 
-            // pATIENTTableAdapter
-            // 
             this.pATIENTTableAdapter.ClearBeforeFill = true;
-            // 
-            // pATIENTTableAdapter1
-            // 
             this.pATIENTTableAdapter1.ClearBeforeFill = true;
-            // 
-            // mnuHome
-            // 
             this.mnuHome.BackColor = System.Drawing.Color.Indigo;
             this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuFile,
             this.mnuPatients,
             this.mnuPrescriptions,
             this.mnuRefills});
+            System.Windows.Forms.ToolStripMenuItem mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem("&Physicians");
+            mnuPhysicians.Name = "mnuPhysicians";
+            mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            mnuPhysicians.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Doctors", null, this.mnuNavigation_Click) { Name = "viewDoctorsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Physician", null, this.mnuNavigation_Click) { Name = "addPhysicianToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Doctor", null, this.mnuNavigation_Click) { Name = "editDoctorToolStripMenuItem" }});
+            this.mnuPatients.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Patients", null, this.mnuNavigation_Click) { Name = "viewPatientsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Patient", null, this.mnuNavigation_Click) { Name = "addPatientToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Patient", null, this.mnuNavigation_Click) { Name = "editPatientToolStripMenuItem" }});
+            this.mnuPrescriptions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Prescriptions", null, this.mnuNavigation_Click) { Name = "viewPrescriptionsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Prescription", null, this.mnuNavigation_Click) { Name = "addPrescriptionToolStripMenuItem" }});
+            this.mnuRefills.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Refills", null, this.mnuNavigation_Click) { Name = "viewRefillsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Refill", null, this.mnuNavigation_Click) { Name = "addRefillToolStripMenuItem" }});
+            this.mnuHome.Items.Add(mnuPhysicians);
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(776, 24);
             this.mnuHome.TabIndex = 14;
             this.mnuHome.Text = "menuStrip1";
-            // 
-            // mnuFile
-            // 
             this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuFileExit,
             this.mnuFileHome});
@@ -319,43 +230,25 @@
             this.mnuFile.Name = "mnuFile";
             this.mnuFile.Size = new System.Drawing.Size(37, 20);
             this.mnuFile.Text = "&File";
-            // 
-            // mnuFileExit
-            // 
             this.mnuFileExit.Name = "mnuFileExit";
             this.mnuFileExit.Size = new System.Drawing.Size(180, 22);
             this.mnuFileExit.Text = "&Exit";
             this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
-            // 
-            // mnuPatients
-            // 
             this.mnuPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuPatients.Name = "mnuPatients";
             this.mnuPatients.Size = new System.Drawing.Size(61, 20);
             this.mnuPatients.Text = "&Patients";
-            // 
-            // mnuPrescriptions
-            // 
             this.mnuPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuPrescriptions.Name = "mnuPrescriptions";
             this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
             this.mnuPrescriptions.Text = "&Prescriptions";
-            // 
-            // mnuRefills
-            // 
             this.mnuRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
-            // 
-            // mnuFileHome
-            // 
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(180, 22);
             this.mnuFileHome.Text = "&Home";
-            // 
-            // frmPatients
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
@@ -378,7 +271,6 @@
 
         }
 
-        #endregion
 
         private System.Windows.Forms.Panel pnlHome;
         private System.Windows.Forms.Button btnEditPatient;

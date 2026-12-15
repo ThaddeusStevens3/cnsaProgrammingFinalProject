@@ -1,0 +1,157 @@
+﻿using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Globalization;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class AddRefill : Form
+    {
+        public AddRefill()
+        {
+            InitializeComponent();
+            FormClosed += CurrentForm_FormClosed;
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            ReturnHome();
+        }
+
+        private void btnEditRefill_Click(object sender, EventArgs e)
+        {
+            (new EditRefill()).Show();
+            Hide();
+        }
+
+        private void btnAddRefill_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtRefillID.Text) ||
+                string.IsNullOrWhiteSpace(txtPrescriptionID.Text) ||
+                string.IsNullOrWhiteSpace(txtRefillCost.Text))
+            {
+                MessageBox.Show("Enter a refill ID, prescription ID, and refill cost.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            decimal cost;
+            if (!decimal.TryParse(txtRefillCost.Text, out cost) || cost < 0)
+            {
+                MessageBox.Show("Enter a valid, non-negative refill cost.", "Invalid cost",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRefillCost.Focus();
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand(
+                    "INSERT INTO dbo.REFILLS " +
+                    "(REFILL_ID, PRESCRIPTION_ID, COST_PER_REFILL, PICKUP_DATE, PICKUP_LOCATION, PICKUP_INDIVIDUAL) " +
+                    "VALUES (@REFILL_ID, @PRESCRIPTION_ID, @COST_PER_REFILL, @PICKUP_DATE, @PICKUP_LOCATION, @PICKUP_INDIVIDUAL)",
+                    connection))
+                {
+                    command.Parameters.Add("@REFILL_ID", SqlDbType.VarChar, 7).Value = txtRefillID.Text.Trim();
+                    command.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value = txtPrescriptionID.Text.Trim();
+                    command.Parameters.Add("@COST_PER_REFILL", SqlDbType.VarChar, 25).Value =
+                        cost.ToString("0.00", CultureInfo.InvariantCulture);
+                    command.Parameters.Add("@PICKUP_DATE", SqlDbType.Date).Value = datePickupDate.Value.Date;
+                    AddOptionalParameter(command, "@PICKUP_LOCATION", txtPickupLocation.Text);
+                    AddOptionalParameter(command, "@PICKUP_INDIVIDUAL", txtPickupIndividual.Text);
+
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Refill added successfully!", "Refill added",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearFields();
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error while adding the refill: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void AddOptionalParameter(SqlCommand command, string name, string value)
+        {
+            command.Parameters.Add(name, SqlDbType.VarChar, 50).Value =
+                string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
+        }
+
+        private void ClearFields()
+        {
+            txtRefillID.Clear();
+            txtPrescriptionID.Clear();
+            txtRefillCost.Clear();
+            datePickupDate.Value = DateTime.Today;
+            txtPickupLocation.Clear();
+            txtPickupIndividual.Clear();
+            txtRefillID.Focus();
+        }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripItem item = sender as ToolStripItem;
+            if (item == null) return;
+
+            Form destination = null;
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": destination = FindOpenForm(typeof(frmPatients)) ?? new frmPatients(); break;
+                case "editPatientToolStripMenuItem": destination = FindOpenForm(typeof(EditPatient)) ?? new EditPatient(); break;
+                case "viewPrescriptionsToolStripMenuItem": destination = FindOpenForm(typeof(frmPrescriptions)) ?? new frmPrescriptions(); break;
+                case "viewRefillsToolStripMenuItem": destination = FindOpenForm(typeof(Form2)) ?? new Form2(); break;
+                case "addRefillToolStripMenuItem": destination = FindOpenForm(typeof(AddRefill)) ?? new AddRefill(); break;
+                case "viewDoctorsToolStripMenuItem": destination = FindOpenForm(typeof(frmDoctor)) ?? new frmDoctor(); break;
+                case "addPhysicianToolStripMenuItem": destination = FindOpenForm(typeof(frmPhys)) ?? new frmPhys(); break;
+                case "editDoctorToolStripMenuItem": destination = FindOpenForm(typeof(EditDoctor)) ?? new EditDoctor(); break;
+                case "addPatientToolStripMenuItem":
+                    frmPatients patientsForm = FindOpenForm(typeof(frmPatients)) as frmPatients ?? new frmPatients();
+                    if (!patientsForm.Visible) patientsForm.Show();
+                    if (!(this is frmPatients) && !(this is frmAddPatient)) Hide();
+                    frmAddPatient addPatientForm = FindOpenForm(typeof(frmAddPatient)) as frmAddPatient ?? new frmAddPatient();
+                    if (!addPatientForm.Visible) addPatientForm.Show(patientsForm); else addPatientForm.Activate();
+                    return;
+                case "addPrescriptionToolStripMenuItem":
+                    frmPrescriptions prescriptionsForm = FindOpenForm(typeof(frmPrescriptions)) as frmPrescriptions ?? new frmPrescriptions();
+                    if (!prescriptionsForm.Visible) prescriptionsForm.Show();
+                    if (!(this is frmPrescriptions) && !(this is addp)) Hide();
+                    addp addPrescriptionForm = FindOpenForm(typeof(addp)) as addp ?? new addp();
+                    if (!addPrescriptionForm.Visible) addPrescriptionForm.Show(prescriptionsForm); else addPrescriptionForm.Activate();
+                    return;
+                default: return;
+            }
+
+            if (destination == this) { Show(); Activate(); return; }
+            if (!destination.Visible) destination.Show();
+            destination.Activate();
+            Hide();
+        }
+
+        private Form FindOpenForm(Type formType)
+        {
+            foreach (Form form in Application.OpenForms)
+                if (formType.IsInstanceOfType(form)) return form;
+            return null;
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e) { ReturnHome(); }
+
+        private void CurrentForm_FormClosed(object sender, FormClosedEventArgs e) { ReturnHome(); }
+
+        private void ReturnHome()
+        {
+            frmHome home = FindOpenForm(typeof(frmHome)) as frmHome ?? new frmHome();
+            if (!home.Visible) home.Show();
+            home.Activate();
+            if (this != home) Hide();
+        }
+    }
+}

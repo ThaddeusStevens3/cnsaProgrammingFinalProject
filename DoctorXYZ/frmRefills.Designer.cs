@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class Form2
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.pnlHome = new System.Windows.Forms.Panel();
@@ -46,46 +34,53 @@
             this.mnuHome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pnlHome
-            // 
             this.pnlHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
             this.pnlHome.Controls.Add(this.mnuHome);
+            this.pnlHome.Controls.Add(this.dataGridView1);
             this.pnlHome.Controls.Add(this.btnEditRefill);
             this.pnlHome.Controls.Add(this.btnHome);
             this.pnlHome.Controls.Add(this.btnAddRefill);
-            this.pnlHome.Controls.Add(this.dataGridView1);
             this.pnlHome.Controls.Add(this.lblTitleRefills);
-            this.pnlHome.Location = new System.Drawing.Point(51, 40);
+            this.pnlHome.Location = new System.Drawing.Point(12, 12);
             this.pnlHome.Name = "pnlHome";
-            this.pnlHome.Size = new System.Drawing.Size(647, 373);
+            this.pnlHome.Size = new System.Drawing.Size(776, 426);
             this.pnlHome.TabIndex = 4;
             this.pnlHome.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHome_Paint);
-            // 
-            // mnuHome
-            // 
             this.mnuHome.BackColor = System.Drawing.Color.Indigo;
             this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuPatients,
             this.mnuFile,
+            this.mnuPatients,
             this.mnuPrescriptions,
             this.mnuRefills});
+            System.Windows.Forms.ToolStripMenuItem mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem("&Physicians");
+            mnuPhysicians.Name = "mnuPhysicians";
+            mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            mnuPhysicians.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Doctors", null, this.mnuNavigation_Click) { Name = "viewDoctorsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Physician", null, this.mnuNavigation_Click) { Name = "addPhysicianToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Doctor", null, this.mnuNavigation_Click) { Name = "editDoctorToolStripMenuItem" }});
+            this.mnuPatients.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Patients", null, this.mnuNavigation_Click) { Name = "viewPatientsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Patient", null, this.mnuNavigation_Click) { Name = "addPatientToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Patient", null, this.mnuNavigation_Click) { Name = "editPatientToolStripMenuItem" }});
+            this.mnuPrescriptions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Prescriptions", null, this.mnuNavigation_Click) { Name = "viewPrescriptionsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Prescription", null, this.mnuNavigation_Click) { Name = "addPrescriptionToolStripMenuItem" }});
+            this.mnuRefills.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Refills", null, this.mnuNavigation_Click) { Name = "viewRefillsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Refill", null, this.mnuNavigation_Click) { Name = "addRefillToolStripMenuItem" }});
+            this.mnuHome.Items.Add(mnuPhysicians);
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
-            this.mnuHome.Size = new System.Drawing.Size(647, 24);
+            this.mnuHome.Size = new System.Drawing.Size(776, 24);
             this.mnuHome.TabIndex = 17;
             this.mnuHome.Text = "menuStrip1";
             this.mnuHome.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.mnuHome_ItemClicked_3);
-            // 
-            // mnuPatients
-            // 
             this.mnuPatients.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuPatients.Name = "mnuPatients";
             this.mnuPatients.Size = new System.Drawing.Size(61, 20);
             this.mnuPatients.Text = "&Patients";
-            // 
-            // mnuFile
-            // 
             this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.exitToolStripMenuItem,
             this.mnuFileHome});
@@ -93,91 +88,58 @@
             this.mnuFile.Name = "mnuFile";
             this.mnuFile.Size = new System.Drawing.Size(37, 20);
             this.mnuFile.Text = "&File";
-            // 
-            // exitToolStripMenuItem
-            // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
             this.exitToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
             this.exitToolStripMenuItem.Text = "&Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
-            // 
-            // mnuFileHome
-            // 
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
-            // 
-            // mnuPrescriptions
-            // 
             this.mnuPrescriptions.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuPrescriptions.Name = "mnuPrescriptions";
             this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
             this.mnuPrescriptions.Text = "&Prescriptions";
-            // 
-            // mnuRefills
-            // 
             this.mnuRefills.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
-            // 
-            // btnEditRefill
-            // 
-            this.btnEditRefill.Location = new System.Drawing.Point(441, 152);
+            this.btnEditRefill.Location = new System.Drawing.Point(323, 372);
             this.btnEditRefill.Name = "btnEditRefill";
-            this.btnEditRefill.Size = new System.Drawing.Size(75, 49);
+            this.btnEditRefill.Size = new System.Drawing.Size(130, 40);
             this.btnEditRefill.TabIndex = 12;
             this.btnEditRefill.Text = "Edit Refill";
             this.btnEditRefill.UseVisualStyleBackColor = true;
             this.btnEditRefill.Click += new System.EventHandler(this.btnEditRefill_Click);
-            // 
-            // btnHome
-            // 
-            this.btnHome.Location = new System.Drawing.Point(441, 239);
+            this.btnHome.Location = new System.Drawing.Point(566, 372);
             this.btnHome.Name = "btnHome";
-            this.btnHome.Size = new System.Drawing.Size(75, 23);
+            this.btnHome.Size = new System.Drawing.Size(130, 40);
             this.btnHome.TabIndex = 16;
             this.btnHome.Text = "Home";
             this.btnHome.UseVisualStyleBackColor = true;
             this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
-            // 
-            // btnAddRefill
-            // 
-            this.btnAddRefill.Location = new System.Drawing.Point(441, 104);
+            this.btnAddRefill.Location = new System.Drawing.Point(80, 372);
             this.btnAddRefill.Name = "btnAddRefill";
-            this.btnAddRefill.Size = new System.Drawing.Size(75, 23);
+            this.btnAddRefill.Size = new System.Drawing.Size(130, 40);
             this.btnAddRefill.TabIndex = 15;
             this.btnAddRefill.Text = "Add Refill";
             this.btnAddRefill.UseVisualStyleBackColor = true;
             this.btnAddRefill.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // dataGridView1
-            // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(28, 77);
+            this.dataGridView1.Location = new System.Drawing.Point(39, 68);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(366, 217);
+            this.dataGridView1.Size = new System.Drawing.Size(698, 285);
             this.dataGridView1.TabIndex = 14;
-            // 
-            // lblTitleRefills
-            // 
             this.lblTitleRefills.AutoSize = true;
             this.lblTitleRefills.BackColor = System.Drawing.Color.Transparent;
             this.lblTitleRefills.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTitleRefills.Location = new System.Drawing.Point(237, 41);
+            this.lblTitleRefills.Location = new System.Drawing.Point(353, 39);
             this.lblTitleRefills.Name = "lblTitleRefills";
             this.lblTitleRefills.Size = new System.Drawing.Size(35, 13);
             this.lblTitleRefills.TabIndex = 2;
             this.lblTitleRefills.Text = "Refills";
-            // 
-            // mnuFileExit
-            // 
             this.mnuFileExit.Name = "mnuFileExit";
             this.mnuFileExit.Size = new System.Drawing.Size(92, 22);
             this.mnuFileExit.Text = "&Exit";
-            // 
-            // Form2
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
@@ -193,7 +155,6 @@
 
         }
 
-        #endregion
 
         private System.Windows.Forms.Panel pnlHome;
         private System.Windows.Forms.DataGridView dataGridView1;

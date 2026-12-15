@@ -12,13 +12,11 @@ namespace DoctorXYZ
         public AddRefill()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit,
-                mnuPatients, mnuPrescriptions, mnuRefills);
         }
 
         private void btnHomePatient_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            ReturnHome();
         }
 
         private void btnEditRefill_Click(object sender, EventArgs e)
@@ -62,8 +60,10 @@ namespace DoctorXYZ
                     command.Parameters.Add("@COST_PER_REFILL", SqlDbType.VarChar, 25).Value =
                         cost.ToString("0.00", CultureInfo.InvariantCulture);
                     command.Parameters.Add("@PICKUP_DATE", SqlDbType.Date).Value = datePickupDate.Value.Date;
-                    AddOptionalParameter(command, "@PICKUP_LOCATION", txtPickupLocation.Text);
-                    AddOptionalParameter(command, "@PICKUP_INDIVIDUAL", txtPickupIndividual.Text);
+                    command.Parameters.Add("@PICKUP_LOCATION", SqlDbType.VarChar, 50).Value =
+                        string.IsNullOrWhiteSpace(txtPickupLocation.Text) ? (object)DBNull.Value : txtPickupLocation.Text.Trim();
+                    command.Parameters.Add("@PICKUP_INDIVIDUAL", SqlDbType.VarChar, 50).Value =
+                        string.IsNullOrWhiteSpace(txtPickupIndividual.Text) ? (object)DBNull.Value : txtPickupIndividual.Text.Trim();
 
                     connection.Open();
                     command.ExecuteNonQuery();
@@ -71,7 +71,13 @@ namespace DoctorXYZ
 
                 MessageBox.Show("Refill added successfully!", "Refill added",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearFields();
+                txtRefillID.Clear();
+                txtPrescriptionID.Clear();
+                txtRefillCost.Clear();
+                datePickupDate.Value = DateTime.Today;
+                txtPickupLocation.Clear();
+                txtPickupIndividual.Clear();
+                txtRefillID.Focus();
             }
             catch (SqlException ex)
             {
@@ -80,21 +86,40 @@ namespace DoctorXYZ
             }
         }
 
-        private static void AddOptionalParameter(SqlCommand command, string name, string value)
+        private void mnuFileExit_Click(object sender, EventArgs e)
         {
-            command.Parameters.Add(name, SqlDbType.VarChar, 50).Value =
-                string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
+            Close();
         }
 
-        private void ClearFields()
+        private void mnuNavigation_Click(object sender, EventArgs e)
         {
-            txtRefillID.Clear();
-            txtPrescriptionID.Clear();
-            txtRefillCost.Clear();
-            datePickupDate.Value = DateTime.Today;
-            txtPickupLocation.Clear();
-            txtPickupIndividual.Clear();
-            txtRefillID.Focus();
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e) { ReturnHome(); }
+
+        private void ReturnHome()
+        {
+            new frmHome().Show();
+            Hide();
         }
     }
 }

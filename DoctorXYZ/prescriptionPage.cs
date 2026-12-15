@@ -15,7 +15,7 @@ namespace DoctorXYZ
         public frmPrescriptions()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
+            DataGridViewHeaders.Configure(dataGridView1);
             StyleDataGridView();
         }
 
@@ -26,14 +26,12 @@ namespace DoctorXYZ
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            ReturnHome();
         }
 
         private void frmPrescriptions_Load(object sender, EventArgs e)
         {
-            // TODO: This line of code loads data into the 'finalDatabaseV1DataSet1.PRESCRIPTION' table. You can move, or remove it, as needed.
             this.pRESCRIPTIONTableAdapter.Fill(this.finalDatabaseV1DataSet1.PRESCRIPTION);
-
         }
         public void RefreshGrid1()
         {
@@ -47,6 +45,12 @@ namespace DoctorXYZ
         {
             addp addpre = new addp();
             addpre.Show();
+        }
+
+        private void btnEditPrescription_Click(object sender, EventArgs e)
+        {
+            editp editPrescription = new editp();
+            editPrescription.Show();
         }
         private void StyleDataGridView()
         {
@@ -118,6 +122,37 @@ namespace DoctorXYZ
         {
             (new Form2()).Show();
             this.Hide();
+        }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e) { ReturnHome(); }
+
+        private void ReturnHome()
+        {
+            new frmHome().Show();
+            Hide();
         }
     }
 }

@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class EditPatient
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
@@ -82,31 +70,19 @@
             this.groupBox1.SuspendLayout();
             this.mnuHome.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // txtFirstName
-            // 
             this.txtFirstName.ContextMenuStrip = this.mnuContext;
             this.txtFirstName.Location = new System.Drawing.Point(15, 160);
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(100, 23);
             this.txtFirstName.TabIndex = 1;
-            // 
-            // mnuContext
-            // 
             this.mnuContext.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuContextExit});
             this.mnuContext.Name = "mnuContext";
             this.mnuContext.Size = new System.Drawing.Size(93, 26);
-            // 
-            // mnuContextExit
-            // 
             this.mnuContextExit.Name = "mnuContextExit";
             this.mnuContextExit.Size = new System.Drawing.Size(92, 22);
             this.mnuContextExit.Text = "Exit";
             this.mnuContextExit.Click += new System.EventHandler(this.mnuFileExit_Click);
-            // 
-            // groupBox1
-            // 
             this.groupBox1.BackColor = System.Drawing.Color.White;
             this.groupBox1.ContextMenuStrip = this.mnuContext;
             this.groupBox1.Controls.Add(this.txtEmail2);
@@ -153,25 +129,16 @@
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
-            // 
-            // txtEmail2
-            // 
             this.txtEmail2.ContextMenuStrip = this.mnuContext;
             this.txtEmail2.Location = new System.Drawing.Point(15, 256);
             this.txtEmail2.Name = "txtEmail2";
             this.txtEmail2.Size = new System.Drawing.Size(100, 23);
             this.txtEmail2.TabIndex = 38;
-            // 
-            // txtHomePhone
-            // 
             this.txtHomePhone.ContextMenuStrip = this.mnuContext;
             this.txtHomePhone.Location = new System.Drawing.Point(508, 186);
             this.txtHomePhone.Name = "txtHomePhone";
             this.txtHomePhone.Size = new System.Drawing.Size(100, 23);
             this.txtHomePhone.TabIndex = 37;
-            // 
-            // label18
-            // 
             this.label18.AutoSize = true;
             this.label18.ContextMenuStrip = this.mnuContext;
             this.label18.Location = new System.Drawing.Point(291, 278);
@@ -179,17 +146,11 @@
             this.label18.Size = new System.Drawing.Size(65, 15);
             this.label18.TabIndex = 36;
             this.label18.Text = "Birth Date";
-            // 
-            // dtpDOB
-            // 
             this.dtpDOB.ContextMenuStrip = this.mnuContext;
             this.dtpDOB.Location = new System.Drawing.Point(219, 294);
             this.dtpDOB.Name = "dtpDOB";
             this.dtpDOB.Size = new System.Drawing.Size(200, 23);
             this.dtpDOB.TabIndex = 35;
-            // 
-            // label17
-            // 
             this.label17.AutoSize = true;
             this.label17.ContextMenuStrip = this.mnuContext;
             this.label17.Location = new System.Drawing.Point(534, 346);
@@ -197,9 +158,6 @@
             this.label17.Size = new System.Drawing.Size(55, 15);
             this.label17.TabIndex = 34;
             this.label17.Text = "Zip Code";
-            // 
-            // label16
-            // 
             this.label16.AutoSize = true;
             this.label16.ContextMenuStrip = this.mnuContext;
             this.label16.Location = new System.Drawing.Point(378, 346);
@@ -207,9 +165,6 @@
             this.label16.Size = new System.Drawing.Size(37, 15);
             this.label16.TabIndex = 33;
             this.label16.Text = "State";
-            // 
-            // label15
-            // 
             this.label15.AutoSize = true;
             this.label15.ContextMenuStrip = this.mnuContext;
             this.label15.Location = new System.Drawing.Point(190, 346);
@@ -217,9 +172,6 @@
             this.label15.Size = new System.Drawing.Size(28, 15);
             this.label15.TabIndex = 32;
             this.label15.Text = "City";
-            // 
-            // label14
-            // 
             this.label14.AutoSize = true;
             this.label14.ContextMenuStrip = this.mnuContext;
             this.label14.Location = new System.Drawing.Point(12, 346);
@@ -227,9 +179,6 @@
             this.label14.Size = new System.Drawing.Size(43, 15);
             this.label14.TabIndex = 31;
             this.label14.Text = "Street";
-            // 
-            // label13
-            // 
             this.label13.AutoSize = true;
             this.label13.ContextMenuStrip = this.mnuContext;
             this.label13.Location = new System.Drawing.Point(509, 238);
@@ -237,9 +186,6 @@
             this.label13.Size = new System.Drawing.Size(61, 15);
             this.label13.TabIndex = 30;
             this.label13.Text = "Insurance";
-            // 
-            // label12
-            // 
             this.label12.AutoSize = true;
             this.label12.ContextMenuStrip = this.mnuContext;
             this.label12.Location = new System.Drawing.Point(330, 214);
@@ -247,9 +193,6 @@
             this.label12.Size = new System.Drawing.Size(99, 15);
             this.label12.TabIndex = 29;
             this.label12.Text = "Account Balance";
-            // 
-            // label11
-            // 
             this.label11.AutoSize = true;
             this.label11.ContextMenuStrip = this.mnuContext;
             this.label11.Location = new System.Drawing.Point(171, 214);
@@ -257,9 +200,6 @@
             this.label11.Size = new System.Drawing.Size(49, 15);
             this.label11.TabIndex = 28;
             this.label11.Text = "Gender";
-            // 
-            // label10
-            // 
             this.label10.AutoSize = true;
             this.label10.ContextMenuStrip = this.mnuContext;
             this.label10.Location = new System.Drawing.Point(12, 214);
@@ -267,9 +207,6 @@
             this.label10.Size = new System.Drawing.Size(36, 15);
             this.label10.TabIndex = 27;
             this.label10.Text = "Email";
-            // 
-            // label9
-            // 
             this.label9.AutoSize = true;
             this.label9.ContextMenuStrip = this.mnuContext;
             this.label9.Location = new System.Drawing.Point(505, 144);
@@ -277,9 +214,6 @@
             this.label9.Size = new System.Drawing.Size(42, 15);
             this.label9.TabIndex = 26;
             this.label9.Text = "Phone";
-            // 
-            // label8
-            // 
             this.label8.AutoSize = true;
             this.label8.ContextMenuStrip = this.mnuContext;
             this.label8.Location = new System.Drawing.Point(330, 144);
@@ -287,9 +221,6 @@
             this.label8.Size = new System.Drawing.Size(65, 15);
             this.label8.TabIndex = 25;
             this.label8.Text = "Last Name";
-            // 
-            // label7
-            // 
             this.label7.AutoSize = true;
             this.label7.ContextMenuStrip = this.mnuContext;
             this.label7.Location = new System.Drawing.Point(171, 144);
@@ -297,9 +228,6 @@
             this.label7.Size = new System.Drawing.Size(81, 15);
             this.label7.TabIndex = 24;
             this.label7.Text = "Middle Name";
-            // 
-            // label6
-            // 
             this.label6.AutoSize = true;
             this.label6.ContextMenuStrip = this.mnuContext;
             this.label6.Location = new System.Drawing.Point(12, 144);
@@ -307,9 +235,6 @@
             this.label6.Size = new System.Drawing.Size(67, 15);
             this.label6.TabIndex = 23;
             this.label6.Text = "First Name";
-            // 
-            // btnSave
-            // 
             this.btnSave.BackColor = System.Drawing.Color.Indigo;
             this.btnSave.ContextMenuStrip = this.mnuContext;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -321,9 +246,6 @@
             this.btnSave.Text = "Save Changes";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // btnDelete
-            // 
             this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDelete.BackColor = System.Drawing.Color.Firebrick;
             this.btnDelete.ContextMenuStrip = this.mnuContext;
@@ -338,9 +260,6 @@
             this.btnDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnDelete.UseVisualStyleBackColor = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // cmbstate
-            // 
             this.cmbstate.ContextMenuStrip = this.mnuContext;
             this.cmbstate.DisplayMember = "Key";
             this.cmbstate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -400,34 +319,22 @@
             this.cmbstate.Size = new System.Drawing.Size(145, 23);
             this.cmbstate.TabIndex = 20;
             this.cmbstate.ValueMember = "Value";
-            // 
-            // txtZipCode
-            // 
             this.txtZipCode.ContextMenuStrip = this.mnuContext;
             this.txtZipCode.Location = new System.Drawing.Point(537, 360);
             this.txtZipCode.Name = "txtZipCode";
             this.txtZipCode.Size = new System.Drawing.Size(100, 23);
             this.txtZipCode.TabIndex = 19;
             this.txtZipCode.TextChanged += new System.EventHandler(this.txtZipCode_TextChanged);
-            // 
-            // txtCity
-            // 
             this.txtCity.ContextMenuStrip = this.mnuContext;
             this.txtCity.Location = new System.Drawing.Point(193, 362);
             this.txtCity.Name = "txtCity";
             this.txtCity.Size = new System.Drawing.Size(149, 23);
             this.txtCity.TabIndex = 17;
-            // 
-            // txtStreet
-            // 
             this.txtStreet.ContextMenuStrip = this.mnuContext;
             this.txtStreet.Location = new System.Drawing.Point(15, 362);
             this.txtStreet.Name = "txtStreet";
             this.txtStreet.Size = new System.Drawing.Size(144, 23);
             this.txtStreet.TabIndex = 16;
-            // 
-            // label5
-            // 
             this.label5.AutoSize = true;
             this.label5.ContextMenuStrip = this.mnuContext;
             this.label5.Location = new System.Drawing.Point(12, 319);
@@ -435,25 +342,16 @@
             this.label5.Size = new System.Drawing.Size(121, 15);
             this.label5.TabIndex = 15;
             this.label5.Text = "Address Information";
-            // 
-            // txtInsurance
-            // 
             this.txtInsurance.ContextMenuStrip = this.mnuContext;
             this.txtInsurance.Location = new System.Drawing.Point(508, 254);
             this.txtInsurance.Name = "txtInsurance";
             this.txtInsurance.Size = new System.Drawing.Size(100, 23);
             this.txtInsurance.TabIndex = 14;
-            // 
-            // txtAccBal
-            // 
             this.txtAccBal.ContextMenuStrip = this.mnuContext;
             this.txtAccBal.Location = new System.Drawing.Point(333, 230);
             this.txtAccBal.Name = "txtAccBal";
             this.txtAccBal.Size = new System.Drawing.Size(100, 23);
             this.txtAccBal.TabIndex = 13;
-            // 
-            // cmbGender
-            // 
             this.cmbGender.ContextMenuStrip = this.mnuContext;
             this.cmbGender.FormattingEnabled = true;
             this.cmbGender.Items.AddRange(new object[] {
@@ -463,9 +361,6 @@
             this.cmbGender.Name = "cmbGender";
             this.cmbGender.Size = new System.Drawing.Size(121, 23);
             this.cmbGender.TabIndex = 12;
-            // 
-            // label4
-            // 
             this.label4.AutoSize = true;
             this.label4.ContextMenuStrip = this.mnuContext;
             this.label4.Location = new System.Drawing.Point(12, 116);
@@ -473,41 +368,26 @@
             this.label4.Size = new System.Drawing.Size(124, 15);
             this.label4.TabIndex = 11;
             this.label4.Text = "Personal Information";
-            // 
-            // txtEmail1
-            // 
             this.txtEmail1.ContextMenuStrip = this.mnuContext;
             this.txtEmail1.Location = new System.Drawing.Point(15, 230);
             this.txtEmail1.Name = "txtEmail1";
             this.txtEmail1.Size = new System.Drawing.Size(100, 23);
             this.txtEmail1.TabIndex = 10;
-            // 
-            // txtCellPhone
-            // 
             this.txtCellPhone.ContextMenuStrip = this.mnuContext;
             this.txtCellPhone.Location = new System.Drawing.Point(508, 160);
             this.txtCellPhone.Name = "txtCellPhone";
             this.txtCellPhone.Size = new System.Drawing.Size(100, 23);
             this.txtCellPhone.TabIndex = 9;
-            // 
-            // txtLastName
-            // 
             this.txtLastName.ContextMenuStrip = this.mnuContext;
             this.txtLastName.Location = new System.Drawing.Point(333, 160);
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(100, 23);
             this.txtLastName.TabIndex = 8;
-            // 
-            // txtMiddleName
-            // 
             this.txtMiddleName.ContextMenuStrip = this.mnuContext;
             this.txtMiddleName.Location = new System.Drawing.Point(174, 160);
             this.txtMiddleName.Name = "txtMiddleName";
             this.txtMiddleName.Size = new System.Drawing.Size(100, 23);
             this.txtMiddleName.TabIndex = 7;
-            // 
-            // btnSearch
-            // 
             this.btnSearch.BackColor = System.Drawing.Color.Indigo;
             this.btnSearch.ContextMenuStrip = this.mnuContext;
             this.btnSearch.Cursor = System.Windows.Forms.Cursors.Default;
@@ -521,18 +401,12 @@
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
-            // 
-            // txtPatientID
-            // 
             this.txtPatientID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPatientID.ContextMenuStrip = this.mnuContext;
             this.txtPatientID.Location = new System.Drawing.Point(100, 74);
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(434, 23);
             this.txtPatientID.TabIndex = 5;
-            // 
-            // label3
-            // 
             this.label3.AutoSize = true;
             this.label3.ContextMenuStrip = this.mnuContext;
             this.label3.Location = new System.Drawing.Point(12, 77);
@@ -540,9 +414,6 @@
             this.label3.Size = new System.Drawing.Size(63, 15);
             this.label3.TabIndex = 4;
             this.label3.Text = "Patient ID";
-            // 
-            // label2
-            // 
             this.label2.AutoSize = true;
             this.label2.ContextMenuStrip = this.mnuContext;
             this.label2.Location = new System.Drawing.Point(12, 16);
@@ -550,9 +421,6 @@
             this.label2.Size = new System.Drawing.Size(116, 15);
             this.label2.TabIndex = 3;
             this.label2.Text = "Patient information";
-            // 
-            // label1
-            // 
             this.label1.AutoSize = true;
             this.label1.ContextMenuStrip = this.mnuContext;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -561,9 +429,6 @@
             this.label1.Size = new System.Drawing.Size(123, 13);
             this.label1.TabIndex = 2;
             this.label1.Text = "Find Existing Patient";
-            // 
-            // lblTitle
-            // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.Indigo;
@@ -572,9 +437,6 @@
             this.lblTitle.Size = new System.Drawing.Size(145, 32);
             this.lblTitle.TabIndex = 39;
             this.lblTitle.Text = "Edit Patient";
-            // 
-            // mnuHome
-            // 
             this.mnuHome.BackColor = System.Drawing.Color.Indigo;
             this.mnuHome.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -582,14 +444,30 @@
             this.mnuPatients,
             this.mnuPrescriptions,
             this.mnuRefills});
+            System.Windows.Forms.ToolStripMenuItem mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem("&Physicians");
+            mnuPhysicians.Name = "mnuPhysicians";
+            mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            mnuPhysicians.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Doctors", null, this.mnuNavigation_Click) { Name = "viewDoctorsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Physician", null, this.mnuNavigation_Click) { Name = "addPhysicianToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Doctor", null, this.mnuNavigation_Click) { Name = "editDoctorToolStripMenuItem" }});
+            this.mnuPatients.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Patients", null, this.mnuNavigation_Click) { Name = "viewPatientsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Patient", null, this.mnuNavigation_Click) { Name = "addPatientToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Patient", null, this.mnuNavigation_Click) { Name = "editPatientToolStripMenuItem" }});
+            this.mnuPrescriptions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Prescriptions", null, this.mnuNavigation_Click) { Name = "viewPrescriptionsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Prescription", null, this.mnuNavigation_Click) { Name = "addPrescriptionToolStripMenuItem" }});
+            this.mnuRefills.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Refills", null, this.mnuNavigation_Click) { Name = "viewRefillsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Refill", null, this.mnuNavigation_Click) { Name = "addRefillToolStripMenuItem" }});
+            this.mnuHome.Items.Add(mnuPhysicians);
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(800, 24);
             this.mnuHome.TabIndex = 40;
             this.mnuHome.Text = "Navigation menu";
-            // 
-            // mnuFile
-            // 
             this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuFileHome,
             this.mnuFileExit});
@@ -597,43 +475,25 @@
             this.mnuFile.Name = "mnuFile";
             this.mnuFile.Size = new System.Drawing.Size(37, 20);
             this.mnuFile.Text = "&File";
-            // 
-            // mnuFileHome
-            // 
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
-            // 
-            // mnuFileExit
-            // 
             this.mnuFileExit.Name = "mnuFileExit";
             this.mnuFileExit.Size = new System.Drawing.Size(107, 22);
             this.mnuFileExit.Text = "E&xit";
             this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
-            // 
-            // mnuPatients
-            // 
             this.mnuPatients.ForeColor = System.Drawing.Color.White;
             this.mnuPatients.Name = "mnuPatients";
             this.mnuPatients.Size = new System.Drawing.Size(61, 20);
             this.mnuPatients.Text = "&Patients";
-            // 
-            // mnuPrescriptions
-            // 
             this.mnuPrescriptions.ForeColor = System.Drawing.Color.White;
             this.mnuPrescriptions.Name = "mnuPrescriptions";
             this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
             this.mnuPrescriptions.Text = "&Prescriptions";
-            // 
-            // mnuRefills
-            // 
             this.mnuRefills.ForeColor = System.Drawing.Color.White;
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
-            // 
-            // EditPatient
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
@@ -658,7 +518,6 @@
 
         }
 
-        #endregion
         private System.Windows.Forms.TextBox txtFirstName;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button btnSearch;

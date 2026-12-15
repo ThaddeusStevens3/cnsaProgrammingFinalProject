@@ -1,0 +1,234 @@
+﻿using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class EditRefill : Form
+    {
+        private bool refillLoaded;
+
+        public EditRefill()
+        {
+            InitializeComponent();
+            FormClosed += CurrentForm_FormClosed;
+            ClearRefillFields();
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string refillId = txtRefillID.Text.Trim();
+            if (string.IsNullOrWhiteSpace(refillId))
+            {
+                MessageBox.Show("Enter a refill ID to search.", "Refill ID required",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRefillID.Focus();
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand(
+                    "SELECT PRESCRIPTION_ID, COST_PER_REFILL, PICKUP_DATE, PICKUP_LOCATION, PICKUP_INDIVIDUAL " +
+                    "FROM dbo.REFILLS WHERE REFILL_ID = @REFILL_ID", connection))
+                {
+                    command.Parameters.Add("@REFILL_ID", SqlDbType.VarChar, 7).Value = refillId;
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (!reader.Read())
+                        {
+                            refillLoaded = false;
+                            txtRefillID.ReadOnly = false;
+                            MessageBox.Show("Refill not found.", "Search",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            return;
+                        }
+
+                        txtPrescriptionID.Text = ReadValue(reader, "PRESCRIPTION_ID");
+                        txtRefillCost.Text = ReadValue(reader, "COST_PER_REFILL");
+                        datePickupDate.Value = reader["PICKUP_DATE"] == DBNull.Value
+                            ? DateTime.Today
+                            : Convert.ToDateTime(reader["PICKUP_DATE"]);
+                        txtPickupLocation.Text = ReadValue(reader, "PICKUP_LOCATION");
+                        txtPickupIndividual.Text = ReadValue(reader, "PICKUP_INDIVIDUAL");
+                    }
+                }
+
+                refillLoaded = true;
+                txtRefillID.ReadOnly = true;
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error while searching for the refill: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string ReadValue(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] == DBNull.Value ? string.Empty : Convert.ToString(reader[columnName]);
+        }
+
+        private void btnEditRefill_Click(object sender, EventArgs e)
+        {
+            if (!refillLoaded)
+            {
+                MessageBox.Show("Search for a refill before saving changes.", "Refill not loaded",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRefillID.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPrescriptionID.Text))
+            {
+                MessageBox.Show("Prescription ID is required.", "Required information",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrescriptionID.Focus();
+                return;
+            }
+
+            decimal cost;
+            if (!decimal.TryParse(txtRefillCost.Text, out cost) || cost < 0)
+            {
+                MessageBox.Show("Enter a valid refill cost.", "Invalid cost",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRefillCost.Focus();
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+                using (SqlCommand command = new SqlCommand(
+                    "UPDATE dbo.REFILLS SET PRESCRIPTION_ID = @PRESCRIPTION_ID, " +
+                    "COST_PER_REFILL = @COST_PER_REFILL, PICKUP_DATE = @PICKUP_DATE, " +
+                    "PICKUP_LOCATION = @PICKUP_LOCATION, PICKUP_INDIVIDUAL = @PICKUP_INDIVIDUAL " +
+                    "WHERE REFILL_ID = @REFILL_ID", connection))
+                {
+                    command.Parameters.Add("@REFILL_ID", SqlDbType.VarChar, 7).Value = txtRefillID.Text.Trim();
+                    command.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value = txtPrescriptionID.Text.Trim();
+                    command.Parameters.Add("@COST_PER_REFILL", SqlDbType.VarChar, 25).Value = cost.ToString("0.00");
+                    command.Parameters.Add("@PICKUP_DATE", SqlDbType.Date).Value = datePickupDate.Value.Date;
+                    AddOptionalParameter(command, "@PICKUP_LOCATION", SqlDbType.VarChar, 50, txtPickupLocation.Text);
+                    AddOptionalParameter(command, "@PICKUP_INDIVIDUAL", SqlDbType.VarChar, 50, txtPickupIndividual.Text);
+
+                    connection.Open();
+                    int rowsAffected = command.ExecuteNonQuery();
+
+                    if (rowsAffected == 0)
+                    {
+                        MessageBox.Show("No refill was updated.", "Refill not found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                }
+
+                MessageBox.Show("Refill information updated successfully!", "Refill updated",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error while updating the refill: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void AddOptionalParameter(SqlCommand command, string name, SqlDbType type, int size, string value)
+        {
+            command.Parameters.Add(name, type, size).Value =
+                string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearRefillFields();
+            txtRefillID.Focus();
+        }
+
+        private void ClearRefillFields()
+        {
+            refillLoaded = false;
+            txtRefillID.Clear();
+            txtRefillID.ReadOnly = false;
+            txtPrescriptionID.Clear();
+            txtRefillCost.Clear();
+            datePickupDate.Value = DateTime.Today;
+            txtPickupLocation.Clear();
+            txtPickupIndividual.Clear();
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            ReturnHome();
+        }
+
+        private void lblTitleAddRefill_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void mnuFileExit_Click(object sender, EventArgs e) { Close(); }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripItem item = sender as ToolStripItem;
+            if (item == null) return;
+            Form destination = null;
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": destination = FindOpenForm(typeof(frmPatients)) ?? new frmPatients(); break;
+                case "editPatientToolStripMenuItem": destination = FindOpenForm(typeof(EditPatient)) ?? new EditPatient(); break;
+                case "viewPrescriptionsToolStripMenuItem": destination = FindOpenForm(typeof(frmPrescriptions)) ?? new frmPrescriptions(); break;
+                case "viewRefillsToolStripMenuItem": destination = FindOpenForm(typeof(Form2)) ?? new Form2(); break;
+                case "addRefillToolStripMenuItem": destination = FindOpenForm(typeof(AddRefill)) ?? new AddRefill(); break;
+                case "viewDoctorsToolStripMenuItem": destination = FindOpenForm(typeof(frmDoctor)) ?? new frmDoctor(); break;
+                case "addPhysicianToolStripMenuItem": destination = FindOpenForm(typeof(frmPhys)) ?? new frmPhys(); break;
+                case "editDoctorToolStripMenuItem": destination = FindOpenForm(typeof(EditDoctor)) ?? new EditDoctor(); break;
+                case "addPatientToolStripMenuItem":
+                    frmPatients patientsForm = FindOpenForm(typeof(frmPatients)) as frmPatients ?? new frmPatients();
+                    if (!patientsForm.Visible) patientsForm.Show();
+                    if (!(this is frmPatients) && !(this is frmAddPatient)) Hide();
+                    frmAddPatient addPatientForm = FindOpenForm(typeof(frmAddPatient)) as frmAddPatient ?? new frmAddPatient();
+                    if (!addPatientForm.Visible) addPatientForm.Show(patientsForm); else addPatientForm.Activate();
+                    return;
+                case "addPrescriptionToolStripMenuItem":
+                    frmPrescriptions prescriptionsForm = FindOpenForm(typeof(frmPrescriptions)) as frmPrescriptions ?? new frmPrescriptions();
+                    if (!prescriptionsForm.Visible) prescriptionsForm.Show();
+                    if (!(this is frmPrescriptions) && !(this is addp)) Hide();
+                    addp addPrescriptionForm = FindOpenForm(typeof(addp)) as addp ?? new addp();
+                    if (!addPrescriptionForm.Visible) addPrescriptionForm.Show(prescriptionsForm); else addPrescriptionForm.Activate();
+                    return;
+                default: return;
+            }
+            if (destination == this) { Show(); Activate(); return; }
+            if (!destination.Visible) destination.Show();
+            destination.Activate();
+            Hide();
+        }
+
+        private Form FindOpenForm(Type formType)
+        {
+            foreach (Form form in Application.OpenForms)
+                if (formType.IsInstanceOfType(form)) return form;
+            return null;
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e) { ReturnHome(); }
+
+        private void CurrentForm_FormClosed(object sender, FormClosedEventArgs e) { ReturnHome(); }
+
+        private void ReturnHome()
+        {
+            frmHome home = FindOpenForm(typeof(frmHome)) as frmHome ?? new frmHome();
+            if (!home.Visible) home.Show();
+            home.Activate();
+            if (this != home) Hide();
+        }
+    }
+}

@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class EditRefill
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             System.Windows.Forms.Label lblTitleAddRefill;
@@ -57,9 +45,6 @@
             this.pnlHome.SuspendLayout();
             this.mnuHome.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // pnlHome
-            // 
             this.pnlHome.BackColor = System.Drawing.Color.White;
             this.pnlHome.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.pnlHome.Controls.Add(this.datePickupDate);
@@ -83,16 +68,10 @@
             this.pnlHome.Name = "pnlHome";
             this.pnlHome.Size = new System.Drawing.Size(752, 382);
             this.pnlHome.TabIndex = 4;
-            // 
-            // datePickupDate
-            // 
             this.datePickupDate.Location = new System.Drawing.Point(230, 195);
             this.datePickupDate.Name = "datePickupDate";
             this.datePickupDate.Size = new System.Drawing.Size(242, 25);
             this.datePickupDate.TabIndex = 27;
-            // 
-            // btnEditRefill
-            // 
             this.btnEditRefill.BackColor = System.Drawing.Color.Indigo;
             this.btnEditRefill.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEditRefill.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -104,9 +83,6 @@
             this.btnEditRefill.Text = "Save Changes";
             this.btnEditRefill.UseVisualStyleBackColor = false;
             this.btnEditRefill.Click += new System.EventHandler(this.btnEditRefill_Click);
-            //
-            // btnSearch
-            //
             this.btnSearch.BackColor = System.Drawing.Color.Indigo;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -118,9 +94,6 @@
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
-            //
-            // btnClear
-            //
             this.btnClear.BackColor = System.Drawing.Color.White;
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -132,98 +105,62 @@
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
-            // 
-            // lblPickupIndividual
-            // 
             this.lblPickupIndividual.AutoSize = true;
             this.lblPickupIndividual.Location = new System.Drawing.Point(94, 291);
             this.lblPickupIndividual.Name = "lblPickupIndividual";
             this.lblPickupIndividual.Size = new System.Drawing.Size(91, 13);
             this.lblPickupIndividual.TabIndex = 24;
             this.lblPickupIndividual.Text = "Pickup Individual";
-            // 
-            // lblPickupLocation
-            // 
             this.lblPickupLocation.AutoSize = true;
             this.lblPickupLocation.Location = new System.Drawing.Point(94, 245);
             this.lblPickupLocation.Name = "lblPickupLocation";
             this.lblPickupLocation.Size = new System.Drawing.Size(84, 13);
             this.lblPickupLocation.TabIndex = 23;
             this.lblPickupLocation.Text = "Pickup Location";
-            // 
-            // lblPickupDate
-            // 
             this.lblPickupDate.AutoSize = true;
             this.lblPickupDate.Location = new System.Drawing.Point(94, 199);
             this.lblPickupDate.Name = "lblPickupDate";
             this.lblPickupDate.Size = new System.Drawing.Size(66, 13);
             this.lblPickupDate.TabIndex = 22;
             this.lblPickupDate.Text = "Pickup Date";
-            // 
-            // lblRefillCost
-            // 
             this.lblRefillCost.AutoSize = true;
             this.lblRefillCost.Location = new System.Drawing.Point(94, 153);
             this.lblRefillCost.Name = "lblRefillCost";
             this.lblRefillCost.Size = new System.Drawing.Size(54, 13);
             this.lblRefillCost.TabIndex = 21;
             this.lblRefillCost.Text = "Refill Cost";
-            // 
-            // lblPrescriptionID
-            // 
             this.lblPrescriptionID.AutoSize = true;
             this.lblPrescriptionID.Location = new System.Drawing.Point(94, 107);
             this.lblPrescriptionID.Name = "lblPrescriptionID";
             this.lblPrescriptionID.Size = new System.Drawing.Size(76, 13);
             this.lblPrescriptionID.TabIndex = 20;
             this.lblPrescriptionID.Text = "Prescription ID";
-            // 
-            // lblRefillID
-            // 
             this.lblRefillID.AutoSize = true;
             this.lblRefillID.Location = new System.Drawing.Point(94, 61);
             this.lblRefillID.Name = "lblRefillID";
             this.lblRefillID.Size = new System.Drawing.Size(44, 13);
             this.lblRefillID.TabIndex = 19;
             this.lblRefillID.Text = "Refill ID";
-            // 
-            // txtPickupIndividual
-            // 
             this.txtPickupIndividual.Location = new System.Drawing.Point(230, 287);
             this.txtPickupIndividual.Name = "txtPickupIndividual";
             this.txtPickupIndividual.Size = new System.Drawing.Size(242, 25);
             this.txtPickupIndividual.TabIndex = 18;
-            // 
-            // txtPickupLocation
-            // 
             this.txtPickupLocation.Location = new System.Drawing.Point(230, 241);
             this.txtPickupLocation.Name = "txtPickupLocation";
             this.txtPickupLocation.Size = new System.Drawing.Size(242, 25);
             this.txtPickupLocation.TabIndex = 17;
-            // 
-            // txtRefillCost
-            // 
             this.txtRefillCost.Location = new System.Drawing.Point(230, 149);
             this.txtRefillCost.Name = "txtRefillCost";
             this.txtRefillCost.Size = new System.Drawing.Size(242, 25);
             this.txtRefillCost.TabIndex = 15;
-            // 
-            // txtPrescriptionID
-            // 
             this.txtPrescriptionID.Location = new System.Drawing.Point(230, 103);
             this.txtPrescriptionID.Name = "txtPrescriptionID";
             this.txtPrescriptionID.Size = new System.Drawing.Size(242, 25);
             this.txtPrescriptionID.TabIndex = 14;
-            // 
-            // txtRefillID
-            // 
             this.txtRefillID.Location = new System.Drawing.Point(230, 57);
             this.txtRefillID.Name = "txtRefillID";
             this.txtRefillID.Size = new System.Drawing.Size(242, 25);
             this.txtRefillID.TabIndex = 13;
-            // 
-            // btnHomePatient
-            // 
             this.btnHomePatient.Location = new System.Drawing.Point(650, 337);
             this.btnHomePatient.Name = "btnHomePatient";
             this.btnHomePatient.Size = new System.Drawing.Size(75, 27);
@@ -231,9 +168,6 @@
             this.btnHomePatient.Text = "Home";
             this.btnHomePatient.UseVisualStyleBackColor = true;
             this.btnHomePatient.Click += new System.EventHandler(this.btnHomePatient_Click);
-            // 
-            // lblTitleAddRefill
-            // 
             lblTitleAddRefill.AutoSize = true;
             lblTitleAddRefill.BackColor = System.Drawing.Color.Transparent;
             lblTitleAddRefill.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
@@ -244,9 +178,6 @@
             lblTitleAddRefill.TabIndex = 1;
             lblTitleAddRefill.Text = "Edit Refill";
             lblTitleAddRefill.Click += new System.EventHandler(this.lblTitleAddRefill_Click);
-            // 
-            // mnuHome
-            // 
             this.mnuHome.BackColor = System.Drawing.Color.Indigo;
             this.mnuHome.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.mnuHome.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -254,14 +185,30 @@
             this.mnuPatients,
             this.mnuPrescriptions,
             this.mnuRefills});
+            System.Windows.Forms.ToolStripMenuItem mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem("&Physicians");
+            mnuPhysicians.Name = "mnuPhysicians";
+            mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            mnuPhysicians.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Doctors", null, this.mnuNavigation_Click) { Name = "viewDoctorsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Physician", null, this.mnuNavigation_Click) { Name = "addPhysicianToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Doctor", null, this.mnuNavigation_Click) { Name = "editDoctorToolStripMenuItem" }});
+            this.mnuPatients.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Patients", null, this.mnuNavigation_Click) { Name = "viewPatientsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Patient", null, this.mnuNavigation_Click) { Name = "addPatientToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Edit Patient", null, this.mnuNavigation_Click) { Name = "editPatientToolStripMenuItem" }});
+            this.mnuPrescriptions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Prescriptions", null, this.mnuNavigation_Click) { Name = "viewPrescriptionsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Prescription", null, this.mnuNavigation_Click) { Name = "addPrescriptionToolStripMenuItem" }});
+            this.mnuRefills.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                new System.Windows.Forms.ToolStripMenuItem("View Refills", null, this.mnuNavigation_Click) { Name = "viewRefillsToolStripMenuItem" },
+                new System.Windows.Forms.ToolStripMenuItem("Add Refill", null, this.mnuNavigation_Click) { Name = "addRefillToolStripMenuItem" }});
+            this.mnuHome.Items.Add(mnuPhysicians);
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(800, 24);
             this.mnuHome.TabIndex = 2;
             this.mnuHome.Text = "Navigation menu";
-            //
-            // mnuFile
-            //
             this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuFileHome,
             this.mnuFileExit});
@@ -269,42 +216,25 @@
             this.mnuFile.Name = "mnuFile";
             this.mnuFile.Size = new System.Drawing.Size(37, 20);
             this.mnuFile.Text = "&File";
-            //
-            // mnuFileHome
-            //
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
-            //
-            // mnuFileExit
-            //
             this.mnuFileExit.Name = "mnuFileExit";
             this.mnuFileExit.Size = new System.Drawing.Size(107, 22);
             this.mnuFileExit.Text = "E&xit";
-            //
-            // mnuPatients
-            //
+            this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
             this.mnuPatients.ForeColor = System.Drawing.Color.White;
             this.mnuPatients.Name = "mnuPatients";
             this.mnuPatients.Size = new System.Drawing.Size(61, 20);
             this.mnuPatients.Text = "&Patients";
-            //
-            // mnuPrescriptions
-            //
             this.mnuPrescriptions.ForeColor = System.Drawing.Color.White;
             this.mnuPrescriptions.Name = "mnuPrescriptions";
             this.mnuPrescriptions.Size = new System.Drawing.Size(87, 20);
             this.mnuPrescriptions.Text = "&Prescriptions";
-            //
-            // mnuRefills
-            //
             this.mnuRefills.ForeColor = System.Drawing.Color.White;
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
-            //
-            // EditRefill
-            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(240)))), ((int)(((byte)(194)))));
@@ -327,7 +257,6 @@
 
         }
 
-        #endregion
 
         private System.Windows.Forms.Panel pnlHome;
         private System.Windows.Forms.DateTimePicker datePickupDate;

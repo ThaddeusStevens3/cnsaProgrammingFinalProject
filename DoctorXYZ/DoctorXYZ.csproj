@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -56,12 +56,20 @@
     <Compile Include="AddRefill.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddRefill.Designer.cs" />
+    <Compile Include="AddRefill.Designer.cs">
+      <DependentUpon>AddRefill.cs</DependentUpon>
+    </Compile>
     <Compile Include="EditDoctor.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="EditDoctor.Designer.cs">
       <DependentUpon>EditDoctor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="editp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="editp.Designer.cs">
+      <DependentUpon>editp.cs</DependentUpon>
     </Compile>
     <Compile Include="EditPatient.cs">
       <SubType>Form</SubType>
@@ -143,7 +151,9 @@
     <EmbeddedResource Include="addp.resx">
       <DependentUpon>addp.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddRefill.resx" />
+    <EmbeddedResource Include="AddRefill.resx">
+      <DependentUpon>AddRefill.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EditDoctor.resx">
       <DependentUpon>EditDoctor.cs</DependentUpon>
     </EmbeddedResource>
@@ -232,6 +242,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="NewFolder1\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

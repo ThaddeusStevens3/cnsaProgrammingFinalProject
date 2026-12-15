@@ -18,18 +18,12 @@ namespace DoctorXYZ
         public frmPhys()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
         }
 
-        private void NavigateTo(Form form)
-        {
-            form.Show();
-            Close();
-        }
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            ReturnHome();
         }
 
         private void mnuFileExit_Click(object sender, EventArgs e)
@@ -39,17 +33,20 @@ namespace DoctorXYZ
 
         private void mnuPatients_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPatients());
+            new frmPatients().Show();
+            Close();
         }
 
         private void mnuPrescriptions_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPrescriptions());
+            new frmPrescriptions().Show();
+            Close();
         }
 
         private void mnuRefills_Click(object sender, EventArgs e)
         {
-            NavigateTo(new Form2());
+            new Form2().Show();
+            Close();
         }
 
       //  public void RefreshGrid()
@@ -75,6 +72,8 @@ namespace DoctorXYZ
             string street,
             string zip)
         {
+
+            //connects to DB
             string connString = ConfigurationManager
                 .ConnectionStrings["FinalDatabaseV1"].ConnectionString;
 
@@ -130,53 +129,92 @@ namespace DoctorXYZ
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            string doctorId = txtDoctorID.Text.Trim();
+            string firstName = txtFirstName.Text.Trim();
+            string lastName = txtLastName.Text.Trim();
+            string gender = cboGender.SelectedItem == null ? string.Empty : cboGender.SelectedItem.ToString();
 
+            if (string.IsNullOrWhiteSpace(doctorId) || string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(gender))
             {
-                try
-                {
-                    string DoctorID = txtDoctorID.Text;
-                    string firstName = txtFirstName.Text;
-                    string lastName = txtLastName.Text;
-                    string middleName = txtMiddleName.Text;
-                    DateTime dob = dtpDOB.Value;
-                    string cellPhone = txtCellPhone.Text;
-                    string email = txtEmail.Text;
-                    decimal salary = decimal.Parse(txtSalary.Text);
-                    string specialty = txtSpecialty.Text;
-                    string gender = cboGender.SelectedItem?.ToString();
-                    string city = txtCity.Text;
-                    string state = Convert.ToString(cboState.SelectedValue);
-                    string street = txtStreet.Text;
-                    string zip = txtZip.Text;
-
-                    // Call the AddDoctor method from the doctorPage form
-                    frmPhys doctorForm = (frmPhys)Application.OpenForms["frmPhys"];
-
-                    doctorForm.AddDoctor(DoctorID, firstName, lastName, middleName, dob,
-                        cellPhone, email, salary, specialty, gender, city, state, street, zip);
-
-                    MessageBox.Show("Doctor added successfully.");
-
-                  //  frmPhys.RefreshGrid2();
-                  //  this.Close();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Please fill in all required fields. " + ex.Message);
-                }
+                MessageBox.Show("Enter a doctor ID, first name, last name, and gender. Middle name is optional.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
 
+            if (!decimal.TryParse(txtSalary.Text, out decimal salary) || salary < 0 || salary > 99999.99m)
+            {
+                MessageBox.Show("Enter a valid salary between 0 and 99999.99.", "Invalid salary",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSalary.Focus();
+                return;
+            }
 
+            try
+            {
+                AddDoctor(
+                    doctorId,
+                    firstName,
+                    lastName,
+                    txtMiddleName.Text.Trim(),
+                    dtpDOB.Value,
+                    txtCellPhone.Text.Trim(),
+                    txtEmail.Text.Trim(),
+                    salary,
+                    txtSpecialty.Text.Trim(),
+                    gender,
+                    txtCity.Text.Trim(),
+                    Convert.ToString(cboState.SelectedValue),
+                    txtStreet.Text.Trim(),
+                    txtZip.Text.Trim());
+
+                MessageBox.Show("Doctor added successfully.", "Doctor added",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException)
+            {
+                MessageBox.Show("The doctor could not be added: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            ReturnHome();
         }
 
         private void txtEmail_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+        private void ReturnHome()
+        {
+            new frmHome().Show();
+            Hide();
         }
     }
 }

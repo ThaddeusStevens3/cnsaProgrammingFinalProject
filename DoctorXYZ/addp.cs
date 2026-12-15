@@ -17,18 +17,11 @@ namespace DoctorXYZ
         public addp()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
-        }
-
-        private void NavigateTo(Form form)
-        {
-            form.Show();
-            Close();
         }
 
         private void mnuFileHome_Click(object sender, EventArgs e)
         {
-            ApplicationMenu.ReturnHome(this);
+            ReturnHome();
         }
 
         private void mnuFileExit_Click(object sender, EventArgs e)
@@ -38,17 +31,20 @@ namespace DoctorXYZ
 
         private void mnuPatients_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPatients());
+            new frmPatients().Show();
+            Close();
         }
 
         private void mnuPrescriptions_Click(object sender, EventArgs e)
         {
-            NavigateTo(new frmPrescriptions());
+            new frmPrescriptions().Show();
+            Close();
         }
 
         private void mnuRefills_Click(object sender, EventArgs e)
         {
-            NavigateTo(new Form2());
+            new Form2().Show();
+            Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -138,31 +134,22 @@ namespace DoctorXYZ
                     prescriptionDate,
                     cost,
                     capsuleCount,
-                    mgPerCapsule
-                );
+                    mgPerCapsule);
 
-                MessageBox.Show("Prescription added successfully!");
-                
-                frmPrescriptions prescriptionForm = (frmPrescriptions)Application.OpenForms["frmPrescriptions"];
+                frmPrescriptions prescriptionForm = new frmPrescriptions();
                 prescriptionForm.RefreshGrid1();
-                this.Close();
+                prescriptionForm.Show();
+            }
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException)
+            {
+                MessageBox.Show("The prescription could not be added: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 547)
-                {
-                    MessageBox.Show("Invalid Patient ID. Please enter an existing Patient ID.");
-                }
-                else
-                {
-                    MessageBox.Show("Database Error: " + ex.Message);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
-            }
+            MessageBox.Show("Prescription added successfully.", "Prescription added",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Close();
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -173,6 +160,35 @@ namespace DoctorXYZ
         private void label8_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+        private void ReturnHome()
+        {
+            new frmHome().Show();
+            Hide();
         }
     }
 }

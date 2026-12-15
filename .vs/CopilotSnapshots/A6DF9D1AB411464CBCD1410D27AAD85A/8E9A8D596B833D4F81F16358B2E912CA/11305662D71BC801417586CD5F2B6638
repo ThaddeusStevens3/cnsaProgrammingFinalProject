@@ -1,0 +1,294 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class addp : Form
+    {
+        private bool editingPrescription;
+
+        public addp()
+        {
+            InitializeComponent();
+            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
+        }
+
+        public addp(DataGridViewRow prescriptionRow) : this()
+        {
+            editingPrescription = true;
+            Text = "Edit Prescription";
+            btnadd.Text = "Save Changes";
+            txtPrescriptionID.Text = GetCellValue(prescriptionRow, "PRESCRIPTION_ID");
+            txtPrescriptionID.ReadOnly = true;
+            txtPatientID.Text = GetCellValue(prescriptionRow, "PATIENT_ID");
+            txtPrescriptionName.Text = GetCellValue(prescriptionRow, "PRESCRIPTION_NAME");
+            cmbConsumptionMethod.Text = GetCellValue(prescriptionRow, "CONSUMPTION_METHOD");
+            txtRefillNumber.Text = GetCellValue(prescriptionRow, "REFILL_NUMBER");
+
+            string prescriptionDate = GetCellValue(prescriptionRow, "PRESCRIPTION_DATE");
+            DateTime parsedDate;
+            if (DateTime.TryParse(prescriptionDate, out parsedDate))
+                dtpPrescriptionDate.Value = parsedDate;
+
+            txtCost.Text = GetCellValue(prescriptionRow, "COST");
+            txtCapsuleCount.Text = GetCellValue(prescriptionRow, "CAPSULE_COUNT");
+            txtMgPerCapsule.Text = GetCellValue(prescriptionRow, "mg_PER_CAPSULE");
+        }
+
+        private static string GetCellValue(DataGridViewRow row, string dataPropertyName)
+        {
+            DataGridViewColumn column = row.DataGridView.Columns
+                .Cast<DataGridViewColumn>()
+                .FirstOrDefault(item => item.DataPropertyName == dataPropertyName);
+
+            if (column == null || row.Cells[column.Index].Value == null ||
+                row.Cells[column.Index].Value == DBNull.Value)
+                return string.Empty;
+
+            return Convert.ToString(row.Cells[column.Index].Value);
+        }
+
+        private void NavigateTo(Form form)
+        {
+            form.Show();
+            Close();
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e)
+        {
+            ApplicationMenu.ReturnHome(this);
+        }
+
+        private void mnuFileExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void mnuPatients_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPatients());
+        }
+
+        private void mnuPrescriptions_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new frmPrescriptions());
+        }
+
+        private void mnuRefills_Click(object sender, EventArgs e)
+        {
+            NavigateTo(new Form2());
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        public int UpdatePrescription(
+            string prescriptionID,
+            string patientID,
+            string prescriptionName,
+            string consumptionMethod,
+            string refillNumber,
+            DateTime prescriptionDate,
+            string cost,
+            string capsuleCount,
+            string mgPerCapsule)
+        {
+            using (SqlConnection conn = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(
+                "UPDATE dbo.PRESCRIPTION SET PATIENT_ID = @PATIENT_ID, " +
+                "PRESCRIPTION_NAME = @PRESCRIPTION_NAME, CONSUMPTION_METHOD = @CONSUMPTION_METHOD, " +
+                "REFILL_NUMBER = @REFILL_NUMBER, PRESCRIPTION_DATE = @PRESCRIPTION_DATE, " +
+                "COST = @COST, CAPSULE_COUNT = @CAPSULE_COUNT, mg_PER_CAPSULE = @mg_PER_CAPSULE " +
+                "WHERE PRESCRIPTION_ID = @PRESCRIPTION_ID", conn))
+            {
+                cmd.Parameters.Add("@PRESCRIPTION_ID", SqlDbType.VarChar, 7).Value = prescriptionID;
+                cmd.Parameters.Add("@PATIENT_ID", SqlDbType.VarChar, 7).Value = patientID;
+                cmd.Parameters.Add("@PRESCRIPTION_NAME", SqlDbType.VarChar, 100).Value = prescriptionName;
+                cmd.Parameters.Add("@CONSUMPTION_METHOD", SqlDbType.VarChar, 25).Value = consumptionMethod;
+                AddOptionalPrescriptionParameter(cmd, "@REFILL_NUMBER", SqlDbType.VarChar, 25, refillNumber);
+                cmd.Parameters.Add("@PRESCRIPTION_DATE", SqlDbType.Date).Value = prescriptionDate;
+                AddOptionalPrescriptionParameter(cmd, "@COST", SqlDbType.VarChar, 25, cost);
+                AddOptionalPrescriptionParameter(cmd, "@CAPSULE_COUNT", SqlDbType.VarChar, 25, capsuleCount);
+                AddOptionalPrescriptionParameter(cmd, "@mg_PER_CAPSULE", SqlDbType.VarChar, 25, mgPerCapsule);
+
+                conn.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
+
+        private static void AddOptionalPrescriptionParameter(
+            SqlCommand command, string name, SqlDbType type, int size, string value)
+        {
+            command.Parameters.Add(name, type, size).Value =
+                string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
+        }
+
+        public int AddPrescription(
+        string prescriptionID,
+        string patientID,
+        string prescriptionName,
+        string consumptionMethod,
+        string refillNumber,
+        DateTime prescriptionDate,
+        string cost,
+        string capsuleCount,
+        string mgPerCapsule)
+        {
+            using (SqlConnection conn = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["FinalDatabaseV1"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand("ADD_PRESCRIPTION", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_ID", prescriptionID);
+                    cmd.Parameters.AddWithValue("@PATIENT_ID", patientID);
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_NAME", prescriptionName);
+                    cmd.Parameters.AddWithValue("@CONSUMPTION_METHOD", consumptionMethod);
+
+                    cmd.Parameters.AddWithValue("@REFILL_NUMBER",
+                        string.IsNullOrWhiteSpace(refillNumber) ? (object)DBNull.Value : refillNumber);
+
+                    cmd.Parameters.AddWithValue("@PRESCRIPTION_DATE", prescriptionDate);
+
+                    cmd.Parameters.AddWithValue("@COST",
+                        string.IsNullOrWhiteSpace(cost) ? (object)DBNull.Value : cost);
+
+                    cmd.Parameters.AddWithValue("@CAPSULE_COUNT",
+                        string.IsNullOrWhiteSpace(capsuleCount) ? (object)DBNull.Value : capsuleCount);
+
+                    cmd.Parameters.AddWithValue("@mg_PER_CAPSULE",
+                        string.IsNullOrWhiteSpace(mgPerCapsule) ? (object)DBNull.Value : mgPerCapsule);
+
+                    SqlParameter returnValue = new SqlParameter();
+                    returnValue.Direction = ParameterDirection.ReturnValue;
+                    cmd.Parameters.Add(returnValue);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+
+                    return Convert.ToInt32(returnValue.Value);
+                }
+            }
+        }
+
+        private void btnadd_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtPrescriptionID.Text) ||
+                string.IsNullOrWhiteSpace(txtPatientID.Text) ||
+                string.IsNullOrWhiteSpace(txtPrescriptionName.Text) ||
+                string.IsNullOrWhiteSpace(cmbConsumptionMethod.Text))
+            {
+                MessageBox.Show("Enter a prescription ID, patient ID, prescription name, and intake method.",
+                    "Required information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string prescriptionID = txtPrescriptionID.Text;
+            string patientID = txtPatientID.Text;
+            string prescriptionName = txtPrescriptionName.Text;
+            string consumptionMethod = cmbConsumptionMethod.Text;
+            string refillNumber = txtRefillNumber.Text;
+            DateTime prescriptionDate = dtpPrescriptionDate.Value;
+            string cost = txtCost.Text;
+            string capsuleCount = txtCapsuleCount.Text;
+            string mgPerCapsule = txtMgPerCapsule.Text;
+
+            try
+            {
+                if (editingPrescription)
+                {
+                    UpdatePrescription(prescriptionID, patientID, prescriptionName,
+                        consumptionMethod, refillNumber, prescriptionDate,
+                        cost, capsuleCount, mgPerCapsule);
+                }
+                else
+                {
+                    AddPrescription(
+                        prescriptionID,
+                        patientID,
+                        prescriptionName,
+                        consumptionMethod,
+                        refillNumber,
+                        prescriptionDate,
+                        cost,
+                        capsuleCount,
+                        mgPerCapsule);
+                }
+            }
+            catch (SqlException ex)
+            {
+                string message = ex.Number == 547
+                    ? "The Patient ID does not match an existing patient."
+                    : "The prescription could not be added: " + ex.Message;
+                MessageBox.Show(message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("The prescription could not be added because the database connection is unavailable: " + ex.Message,
+                    "Database connection error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            frmPrescriptions prescriptionForm = Application.OpenForms.OfType<frmPrescriptions>().FirstOrDefault();
+            string refreshError = null;
+            if (prescriptionForm != null)
+            {
+                try
+                {
+                    prescriptionForm.RefreshGrid1();
+                }
+                catch (SqlException ex)
+                {
+                    refreshError = ex.Message;
+                }
+            }
+            else
+            {
+                refreshError = "The prescription list is not open.";
+            }
+
+            if (refreshError == null)
+            {
+                string successText = editingPrescription
+                    ? "Prescription updated successfully."
+                    : "Prescription added successfully.";
+                string successTitle = editingPrescription
+                    ? "Prescription updated"
+                    : "Prescription added";
+                MessageBox.Show(successText, successTitle,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("The prescription was added, but the list could not be refreshed: " + refreshError,
+                    "Prescription added; refresh failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+            Close();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

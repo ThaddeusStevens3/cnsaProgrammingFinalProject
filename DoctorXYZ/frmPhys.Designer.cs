@@ -1,16 +1,9 @@
-﻿namespace DoctorXYZ
+namespace DoctorXYZ
 {
     partial class frmPhys
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
@@ -71,6 +59,7 @@
             this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.mnuContext.SuspendLayout();
             this.mnuHome.SuspendLayout();
@@ -491,7 +480,8 @@
             this.mnuFile,
             this.mnuPatients,
             this.mnuPrescriptions,
-            this.mnuRefills});
+            this.mnuRefills,
+            this.mnuPhysicians});
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(800, 24);
@@ -513,6 +503,7 @@
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             // 
             // mnuFileExit
             // 
@@ -542,6 +533,13 @@
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
             // 
+            // mnuPhysicians
+            // 
+            this.mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            this.mnuPhysicians.Name = "mnuPhysicians";
+            this.mnuPhysicians.Size = new System.Drawing.Size(74, 20);
+            this.mnuPhysicians.Text = "&Physicians";
+            // 
             // frmPhys
             // 
             this.AcceptButton = this.btnAdd;
@@ -570,7 +568,6 @@
 
         }
 
-        #endregion
 
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button btnClose;
@@ -613,5 +610,6 @@
         private System.Windows.Forms.ToolStripMenuItem mnuRefills;
         private System.Windows.Forms.ContextMenuStrip mnuContext;
         private System.Windows.Forms.ToolStripMenuItem mnuContextExit;
+        private System.Windows.Forms.ToolStripMenuItem mnuPhysicians;
     }
 }

@@ -1,7 +1,27 @@
-﻿using System;
+﻿//Authors: Joshua, Michael, and Bobby
+//Purpose: This is our final project in CNSA programming, it is a portal that pharmacists can use to interact with the database.
+
+ /*     
+        
+         ,_
+  (\(\      \\
+  / .. \      ||
+  \Y_, '----.//
+    ) /
+    |   \_ /  ;
+     \\ |\`\ |
+   ((_ / (_(_ /
+
+
+
+*/
+
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -15,7 +35,6 @@ namespace DoctorXYZ
         public frmHome()
         {
             InitializeComponent();
-            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit, mnuPatients, mnuPrescriptions, mnuRefills);
             this.SuspendLayout();
             // 
             // frmHome
@@ -87,183 +106,121 @@ namespace DoctorXYZ
             this.Hide();
         }
 
+       
+
         //   private void InitializeComponent()
 
+        private void mnuNavigation_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null) return;
+
+            switch (item.Name)
+            {
+                case "viewPatientsToolStripMenuItem": new frmPatients().Show(); break;
+                case "addPatientToolStripMenuItem": new frmAddPatient().Show(); break;
+                case "editPatientToolStripMenuItem": new EditPatient().Show(); break;
+                case "viewPrescriptionsToolStripMenuItem": new frmPrescriptions().Show(); break;
+                case "addPrescriptionToolStripMenuItem": new addp().Show(); break;
+                case "viewRefillsToolStripMenuItem": new Form2().Show(); break;
+                case "addRefillToolStripMenuItem": new AddRefill().Show(); break;
+                case "viewDoctorsToolStripMenuItem": new frmDoctor().Show(); break;
+                case "addPhysicianToolStripMenuItem": new frmPhys().Show(); break;
+                case "editDoctorToolStripMenuItem": new EditDoctor().Show(); break;
+                default: return;
+            }
+
+            Hide();
+        }
+
+        private void mnuFileHome_Click(object sender, EventArgs e) { ReturnHome(); }
+
+        private void ReturnHome()
+        {
+            Activate();
+        }
     }
 
-    internal static class ApplicationMenu
+    internal static class DataGridViewHeaders
     {
-        public static void Configure(
-            Form currentForm,
-            ToolStripMenuItem fileMenu,
-            ToolStripMenuItem homeItem,
-            ToolStripMenuItem exitItem,
-            ToolStripMenuItem patientsMenu,
-            ToolStripMenuItem prescriptionsMenu,
-            ToolStripMenuItem refillsMenu)
+        private static readonly System.Collections.Generic.Dictionary<string, string> HeaderNames =
+            new System.Collections.Generic.Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                // found the above dictionary on stackoverflow, it is used to make the headers of the datagridview more readable and user friendly.
+                // Most of the weird code we did was refined from external sources
+                
+
+                { "DOCTOR_ID", "Doctor ID" },
+                { "DOCTOR_FIRST_NAME", "First Name" },
+                { "DOCTOR_LAST_NAME", "Last Name" },
+                { "DOCTOR_MIDDLE_NAME", "Middle Name" },
+                { "DOCTOR_CELL_PHONE", "Cell Phone" },
+                { "DOCTOR_HOME_PHONE", "Home Phone" },
+                { "DOCTOR_EMAIL1", "Email" },
+                { "DOCTOR_EMAIL2", "Alternate Email" },
+                { "DOCTOR_SALARY", "Salary" },
+                { "DOCTOR_SPECIALTY_1", "Specialty" },
+                { "DOCTOR_GENDER", "Gender" },
+                { "DOCTOR_CITY", "City" },
+                { "DOCTOR_STATE", "State" },
+                { "DOCTOR_STREET", "Street" },
+                { "DOCTOR_ZIP", "ZIP Code" },
+                { "PATIENT_ID", "Patient ID" },
+                { "PATIENT_FIRST_NAME", "First Name" },
+                { "PATIENT_LAST_NAME", "Last Name" },
+                { "PATIENT_MIDDLE_NAME", "Middle Name" },
+                { "PATIENT_CELL_PHONE", "Cell Phone" },
+                { "PATIENT_HOME_PHONE", "Home Phone" },
+                { "PATIENT_EMAIL1", "Email" },
+                { "PATIENT_EMAIL2", "Alternate Email" },
+                { "PATIENT_GENDER", "Gender" },
+                { "PATIENT_ACCOUNT_BALANCE", "Account Balance" },
+                { "INSURANCE_PROVIDER", "Insurance Provider" },
+                { "PATIENT_CITY", "City" },
+                { "PATIENT_STATE", "State" },
+                { "PATIENT_STREET", "Street" },
+                { "PATIENT_ZIP", "ZIP Code" },
+                { "PRESCRIPTION_ID", "Prescription ID" },
+                { "PRESCRIPTION_NAME", "Prescription" },
+                { "CONSUMPTION_METHOD", "Method" },
+                { "REFILL_NUMBER", "Refills" },
+                { "PRESCRIPTION_DATE", "Prescription Date" },
+                { "COST", "Cost" },
+                { "CAPSULE_COUNT", "Capsule Count" },
+                { "mg_PER_CAPSULE", "Strength (mg)" },
+                { "REFILL_ID", "Refill ID" },
+                { "COST_PER_REFILL", "Cost per Refill" },
+                { "PICKUP_DATE", "Pickup Date" },
+                { "PICKUP_LOCATION", "Pickup Location" },
+                { "PICKUP_INDIVIDUAL", "Picked Up By" },
+                { "DOB", "Date of Birth" }
+            };
+
+        public static void Configure(DataGridView grid)
         {
-            RegisterFormForHomeReturn(currentForm);
-            fileMenu.DropDownItems.Clear();
-            fileMenu.DropDownItems.Add(homeItem);
-            fileMenu.DropDownItems.Add(exitItem);
-            homeItem.Click += (sender, e) => ReturnHome(currentForm);
-            exitItem.Click += (sender, e) => currentForm.Close();
-
-            patientsMenu.DropDownItems.Clear();
-            patientsMenu.DropDownItems.Add("View Patients", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new frmPatients())));
-            patientsMenu.DropDownItems.Add("Add Patient", null, (sender, e) =>
-                OpenAddPatient(currentForm));
-            patientsMenu.DropDownItems.Add("Edit Patient", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new EditPatient())));
-
-            prescriptionsMenu.DropDownItems.Clear();
-            prescriptionsMenu.DropDownItems.Add("View Prescriptions", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new frmPrescriptions())));
-            prescriptionsMenu.DropDownItems.Add("Add Prescription", null, (sender, e) =>
-                OpenAddPrescription(currentForm));
-
-            refillsMenu.DropDownItems.Clear();
-            refillsMenu.DropDownItems.Add("View Refills", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new Form2())));
-            refillsMenu.DropDownItems.Add("Add Refill", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new AddRefill())));
-
-            ToolStripMenuItem physiciansMenu = new ToolStripMenuItem("&Physicians");
-            physiciansMenu.ForeColor = System.Drawing.Color.White;
-            physiciansMenu.DropDownItems.Add("Add Physician", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new frmPhys())));
-            physiciansMenu.DropDownItems.Add("Edit Doctor", null, (sender, e) =>
-                Navigate(currentForm, GetOrCreate(() => new EditDoctor())));
-            patientsMenu.Owner.Items.Add(physiciansMenu);
+            grid.DataBindingComplete += (sender, e) => ApplyHeaders(grid);
+            ApplyHeaders(grid);
         }
 
-        public static void ReturnHome(Form currentForm)
+        private static void ApplyHeaders(DataGridView grid)
         {
-            frmHome home = GetHomeForm();
-            if (!home.Visible)
+            // more stuff we found, this is connected to the dictionary above.
+            foreach (DataGridViewColumn column in grid.Columns)
             {
-                home.Show();
-            }
+                string dataName = string.IsNullOrEmpty(column.DataPropertyName)
+                    ? column.Name
+                    : column.DataPropertyName;
 
-            home.Activate();
-            if (currentForm != home)
-            {
-                currentForm.Hide();
-            }
-        }
-
-        public static void RegisterFormForHomeReturn(Form currentForm)
-        {
-            if (currentForm is frmHome)
-            {
-                return;
-            }
-
-            currentForm.FormClosed += (sender, e) => ReturnHomeAfterClose();
-        }
-
-        private static void ReturnHomeAfterClose()
-        {
-            frmHome home = GetHomeForm();
-            if (!home.Visible)
-            {
-                home.Show();
-            }
-
-            home.Activate();
-        }
-
-        private static frmHome GetHomeForm()
-        {
-            frmHome[] homeForms = Application.OpenForms.OfType<frmHome>().ToArray();
-            frmHome home = homeForms.FirstOrDefault(form => form.Visible) ?? homeForms.FirstOrDefault();
-
-            if (home == null)
-            {
-                return new frmHome();
-            }
-
-            foreach (frmHome otherHome in homeForms)
-            {
-                if (otherHome != home && otherHome.Visible)
+                string headerText;
+                if (HeaderNames.TryGetValue(dataName, out headerText))
                 {
-                    otherHome.Hide();
+                    column.HeaderText = headerText;
+                    continue;
                 }
-            }
 
-            return home;
-        }
-
-        private static T GetOrCreate<T>(Func<T> createForm) where T : Form
-        {
-            T existingForm = Application.OpenForms.OfType<T>().FirstOrDefault();
-            return existingForm ?? createForm();
-        }
-
-        private static void Navigate(Form currentForm, Form destination)
-        {
-            if (destination == currentForm)
-            {
-                currentForm.Show();
-                currentForm.Activate();
-                return;
-            }
-
-            if (!destination.Visible)
-            {
-                destination.Show();
-            }
-
-            destination.Activate();
-            currentForm.Hide();
-        }
-
-        private static void OpenAddPatient(Form currentForm)
-        {
-            frmPatients patientsForm = GetOrCreate(() => new frmPatients());
-            if (!patientsForm.Visible)
-            {
-                patientsForm.Show();
-            }
-
-            if (!(currentForm is frmPatients) && !(currentForm is frmAddPatient))
-            {
-                currentForm.Hide();
-            }
-
-            frmAddPatient addForm = GetOrCreate(() => new frmAddPatient());
-            if (!addForm.Visible)
-            {
-                addForm.Show(patientsForm);
-            }
-            else
-            {
-                addForm.Activate();
-            }
-        }
-
-        private static void OpenAddPrescription(Form currentForm)
-        {
-            frmPrescriptions prescriptionsForm = GetOrCreate(() => new frmPrescriptions());
-            if (!prescriptionsForm.Visible)
-            {
-                prescriptionsForm.Show();
-            }
-
-            if (!(currentForm is frmPrescriptions) && !(currentForm is addp))
-            {
-                currentForm.Hide();
-            }
-
-            addp addForm = GetOrCreate(() => new addp());
-            if (!addForm.Visible)
-            {
-                addForm.Show(prescriptionsForm);
-            }
-            else
-            {
-                addForm.Activate();
+                string readableName = dataName.Replace('_', ' ').ToLowerInvariant();
+                column.HeaderText = System.Globalization.CultureInfo.CurrentCulture
+                    .TextInfo.ToTitleCase(readableName);
             }
         }
     }

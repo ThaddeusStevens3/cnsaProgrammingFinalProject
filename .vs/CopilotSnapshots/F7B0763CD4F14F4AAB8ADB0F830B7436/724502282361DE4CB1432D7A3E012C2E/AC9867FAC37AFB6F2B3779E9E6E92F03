@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class frmSettings : Form
+    {
+        public frmSettings()
+        {
+            InitializeComponent();
+            FormClosed += CurrentForm_FormClosed;
+        }
+
+        private void CurrentForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            frmHome home = null;
+            foreach (Form form in Application.OpenForms)
+            {
+                home = form as frmHome;
+                if (home != null) break;
+            }
+            if (home == null) home = new frmHome();
+            if (!home.Visible) home.Show();
+            home.Activate();
+        }
+    }
+}

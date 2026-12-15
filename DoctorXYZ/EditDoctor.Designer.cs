@@ -17,6 +17,7 @@ namespace DoctorXYZ
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditDoctor));
             this.mnuHome = new System.Windows.Forms.MenuStrip();
             this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileHome = new System.Windows.Forms.ToolStripMenuItem();
@@ -24,6 +25,7 @@ namespace DoctorXYZ
             this.mnuPatients = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPrescriptions = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRefills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuPhysicians = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuContext = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuContextExit = new System.Windows.Forms.ToolStripMenuItem();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -75,7 +77,8 @@ namespace DoctorXYZ
             this.mnuFile,
             this.mnuPatients,
             this.mnuPrescriptions,
-            this.mnuRefills});
+            this.mnuRefills,
+            this.mnuPhysicians});
             this.mnuHome.Location = new System.Drawing.Point(0, 0);
             this.mnuHome.Name = "mnuHome";
             this.mnuHome.Size = new System.Drawing.Size(800, 24);
@@ -97,12 +100,14 @@ namespace DoctorXYZ
             this.mnuFileHome.Name = "mnuFileHome";
             this.mnuFileHome.Size = new System.Drawing.Size(107, 22);
             this.mnuFileHome.Text = "&Home";
+            this.mnuFileHome.Click += new System.EventHandler(this.mnuFileHome_Click);
             // 
             // mnuFileExit
             // 
             this.mnuFileExit.Name = "mnuFileExit";
             this.mnuFileExit.Size = new System.Drawing.Size(107, 22);
             this.mnuFileExit.Text = "E&xit";
+            this.mnuFileExit.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // mnuPatients
             // 
@@ -124,6 +129,13 @@ namespace DoctorXYZ
             this.mnuRefills.Name = "mnuRefills";
             this.mnuRefills.Size = new System.Drawing.Size(50, 20);
             this.mnuRefills.Text = "&Refills";
+            // 
+            // mnuPhysicians
+            // 
+            this.mnuPhysicians.ForeColor = System.Drawing.Color.White;
+            this.mnuPhysicians.Name = "mnuPhysicians";
+            this.mnuPhysicians.Size = new System.Drawing.Size(74, 20);
+            this.mnuPhysicians.Text = "&Physicians";
             // 
             // mnuContext
             // 
@@ -472,9 +484,60 @@ namespace DoctorXYZ
             // cmbState
             // 
             this.cmbState.ContextMenuStrip = this.mnuContext;
-            this.cmbState.DisplayMember = "Value";
+            this.cmbState.DisplayMember = "Key";
             this.cmbState.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbState.FormattingEnabled = true;
+            this.cmbState.Items.AddRange(new object[] {
+            ((object)(resources.GetObject("cmbState.Items"))),
+            ((object)(resources.GetObject("cmbState.Items1"))),
+            ((object)(resources.GetObject("cmbState.Items2"))),
+            ((object)(resources.GetObject("cmbState.Items3"))),
+            ((object)(resources.GetObject("cmbState.Items4"))),
+            ((object)(resources.GetObject("cmbState.Items5"))),
+            ((object)(resources.GetObject("cmbState.Items6"))),
+            ((object)(resources.GetObject("cmbState.Items7"))),
+            ((object)(resources.GetObject("cmbState.Items8"))),
+            ((object)(resources.GetObject("cmbState.Items9"))),
+            ((object)(resources.GetObject("cmbState.Items10"))),
+            ((object)(resources.GetObject("cmbState.Items11"))),
+            ((object)(resources.GetObject("cmbState.Items12"))),
+            ((object)(resources.GetObject("cmbState.Items13"))),
+            ((object)(resources.GetObject("cmbState.Items14"))),
+            ((object)(resources.GetObject("cmbState.Items15"))),
+            ((object)(resources.GetObject("cmbState.Items16"))),
+            ((object)(resources.GetObject("cmbState.Items17"))),
+            ((object)(resources.GetObject("cmbState.Items18"))),
+            ((object)(resources.GetObject("cmbState.Items19"))),
+            ((object)(resources.GetObject("cmbState.Items20"))),
+            ((object)(resources.GetObject("cmbState.Items21"))),
+            ((object)(resources.GetObject("cmbState.Items22"))),
+            ((object)(resources.GetObject("cmbState.Items23"))),
+            ((object)(resources.GetObject("cmbState.Items24"))),
+            ((object)(resources.GetObject("cmbState.Items25"))),
+            ((object)(resources.GetObject("cmbState.Items26"))),
+            ((object)(resources.GetObject("cmbState.Items27"))),
+            ((object)(resources.GetObject("cmbState.Items28"))),
+            ((object)(resources.GetObject("cmbState.Items29"))),
+            ((object)(resources.GetObject("cmbState.Items30"))),
+            ((object)(resources.GetObject("cmbState.Items31"))),
+            ((object)(resources.GetObject("cmbState.Items32"))),
+            ((object)(resources.GetObject("cmbState.Items33"))),
+            ((object)(resources.GetObject("cmbState.Items34"))),
+            ((object)(resources.GetObject("cmbState.Items35"))),
+            ((object)(resources.GetObject("cmbState.Items36"))),
+            ((object)(resources.GetObject("cmbState.Items37"))),
+            ((object)(resources.GetObject("cmbState.Items38"))),
+            ((object)(resources.GetObject("cmbState.Items39"))),
+            ((object)(resources.GetObject("cmbState.Items40"))),
+            ((object)(resources.GetObject("cmbState.Items41"))),
+            ((object)(resources.GetObject("cmbState.Items42"))),
+            ((object)(resources.GetObject("cmbState.Items43"))),
+            ((object)(resources.GetObject("cmbState.Items44"))),
+            ((object)(resources.GetObject("cmbState.Items45"))),
+            ((object)(resources.GetObject("cmbState.Items46"))),
+            ((object)(resources.GetObject("cmbState.Items47"))),
+            ((object)(resources.GetObject("cmbState.Items48"))),
+            ((object)(resources.GetObject("cmbState.Items49")))});
             this.cmbState.Location = new System.Drawing.Point(388, 312);
             this.cmbState.Name = "cmbState";
             this.cmbState.Size = new System.Drawing.Size(170, 23);
@@ -580,6 +643,7 @@ namespace DoctorXYZ
         private System.Windows.Forms.ToolStripMenuItem mnuPatients;
         private System.Windows.Forms.ToolStripMenuItem mnuPrescriptions;
         private System.Windows.Forms.ToolStripMenuItem mnuRefills;
+        private System.Windows.Forms.ToolStripMenuItem mnuPhysicians;
         private System.Windows.Forms.ContextMenuStrip mnuContext;
         private System.Windows.Forms.ToolStripMenuItem mnuContextExit;
         private System.Windows.Forms.Label lblTitle;

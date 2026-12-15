@@ -1,0 +1,72 @@
+﻿using System;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace DoctorXYZ
+{
+    public partial class frmDoctor : Form
+    {
+        public frmDoctor()
+        {
+            InitializeComponent();
+
+            MenuStrip mnuHome = new MenuStrip();
+            ToolStripMenuItem mnuFile = new ToolStripMenuItem("&File");
+            ToolStripMenuItem mnuFileHome = new ToolStripMenuItem("&Home");
+            ToolStripMenuItem mnuFileExit = new ToolStripMenuItem("&Exit");
+            ToolStripMenuItem mnuPatients = new ToolStripMenuItem("&Patients");
+            ToolStripMenuItem mnuPrescriptions = new ToolStripMenuItem("&Prescriptions");
+            ToolStripMenuItem mnuRefills = new ToolStripMenuItem("&Refills");
+
+            mnuHome.Items.AddRange(new ToolStripItem[]
+            {
+                mnuFile,
+                mnuPatients,
+                mnuPrescriptions,
+                mnuRefills
+            });
+            Controls.Add(mnuHome);
+            MainMenuStrip = mnuHome;
+
+            ApplicationMenu.Configure(this, mnuFile, mnuFileHome, mnuFileExit,
+                mnuPatients, mnuPrescriptions, mnuRefills);
+        }
+
+        private void frmDoctor_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                XYZINCDataSetTableAdapters.DOCTORTableAdapter doctorTableAdapter =
+                    new XYZINCDataSetTableAdapters.DOCTORTableAdapter();
+                doctorTableAdapter.Fill(xYZINCDataSet.DOCTOR);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error while loading doctors: " + ex.Message,
+                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("Could not load doctor records: " + ex.Message,
+                    "Load error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnHomePatient_Click(object sender, EventArgs e)
+        {
+            ApplicationMenu.ReturnHome(this);
+        }
+
+        private void btnAddDoctor_Click(object sender, EventArgs e)
+        {
+            (new frmPhys()).Show();
+            Hide();
+        }
+
+        private void btnEditDoctor_Click(object sender, EventArgs e)
+        {
+            (new EditDoctor()).Show();
+            Hide();
+        }
+    }
+}
